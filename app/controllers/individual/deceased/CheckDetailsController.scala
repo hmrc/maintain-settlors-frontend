@@ -18,7 +18,7 @@ package controllers.individual.deceased
 
 import config.FrontendAppConfig
 import connectors.{TrustConnector, TrustStoreConnector}
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.deceased.NameRequiredAction
 import extractors.DeceasedSettlorExtractor
 import handlers.ErrorHandler
@@ -30,7 +30,7 @@ import pages.AdditionalSettlorsYesNoPage
 import pages.individual.deceased.BpMatchStatusPage
 import play.api.Logging
 import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import services.TrustService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
@@ -56,10 +56,10 @@ class CheckDetailsController @Inject() (
   nameAction: NameRequiredAction,
   extractor: DeceasedSettlorExtractor,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def render(userAnswers: UserAnswers, name: String, hasAdditionalSettlors: Boolean)(implicit
+  private def render(userAnswers: UserAnswers, name: String, hasAdditionalSettlors: Boolean)(using
     request: Request[AnyContent]
   ): Result =
     Ok(

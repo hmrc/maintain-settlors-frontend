@@ -20,7 +20,7 @@ import config.FrontendAppConfig
 import models.Constant.MAX
 import models.{SettlorType, TypeOfTrust}
 import play.api.i18n.{Messages, MessagesProvider}
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, JsSuccess, Reads, __}
 import viewmodels.RadioOption
 
@@ -41,7 +41,7 @@ case class Settlors(
 
   val hasLivingSettlors: Boolean = settlor.nonEmpty || settlorCompany.nonEmpty
 
-  def addToHeading(implicit mp: MessagesProvider): String =
+  def addToHeading(using mp: MessagesProvider): String =
 
     size match {
       case c if c > 1 => Messages("addASettlor.count.heading", c)
@@ -53,10 +53,10 @@ case class Settlors(
       (settlorCompany.size, SettlorType.BusinessSettlor) ::
       Nil
 
-  def nonMaxedOutOptions(implicit config: FrontendAppConfig): List[RadioOption] =
+  def nonMaxedOutOptions(using config: FrontendAppConfig): List[RadioOption] =
     options.toRadioList.filterNot(maxedOutOptions.toSet)
 
-  def maxedOutOptions(implicit config: FrontendAppConfig): List[RadioOption] = {
+  def maxedOutOptions(using config: FrontendAppConfig): List[RadioOption] = {
     val filteredOptions = if (config.countMaxAsCombined) {
       if (settlor.size + settlorCompany.size >= MAX) options else Nil
     } else {
@@ -66,11 +66,12 @@ case class Settlors(
     filteredOptions.toRadioList
   }
 
-  implicit class RadioList(list: List[(Int, SettlorType)]) {
+  extension (list: List[(Int, SettlorType)]) {
 
-    def toRadioList: List[RadioOption] = list.map { x =>
-      RadioOption(SettlorType.prefix, x._2.toString)
-    }
+    def toRadioList: List[RadioOption] =
+      list.map { case (_, settlorType) =>
+        RadioOption(SettlorType.prefix, settlorType.toString)
+      }
 
   }
 
@@ -78,11 +79,11 @@ case class Settlors(
 
 object Settlors {
 
-  implicit val reads: Reads[Settlors] = (
+  given reads: Reads[Settlors] = (
     (__ \ "settlors" \ "settlor").readWithDefault[List[IndividualSettlor]](Nil)
       and (__ \ "settlors" \ "settlorCompany").readWithDefault[List[BusinessSettlor]](Nil)
       and (__ \ "settlors" \ "deceased").readNullable[DeceasedSettlor]
-  ).apply(Settlors.apply _)
+  ).apply(Settlors.apply)
 
 }
 

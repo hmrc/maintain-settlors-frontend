@@ -50,7 +50,7 @@ class AddASettlorController @Inject() (
   completeView: MaxedOutSettlorsView,
   viewHelper: AddASettlorViewHelper,
   navigator: SettlorNavigator
-)(implicit ec: ExecutionContext, config: FrontendAppConfig)
+)(using ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController with I18nSupport {
 
   private val addAnotherForm: Form[AddASettlor] = addAnotherFormProvider()
@@ -99,7 +99,7 @@ class AddASettlorController @Inject() (
       addAnotherForm
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => {
+          (formWithErrors: Form[?]) => {
 
             val rows = viewHelper.rows(
               settlors = settlors,
@@ -144,7 +144,7 @@ class AddASettlorController @Inject() (
     } yield Redirect(appConfig.maintainATrustOverview)
   }
 
-  private def trustDescription(implicit request: DataRequest[AnyContent]): Option[String] = {
+  private def trustDescription(using request: DataRequest[AnyContent]): Option[String] = {
     def getDescription(trustType: TypeOfTrust) = {
       val description = (trustType, request.userAnswers.deedOfVariation) match {
         case (TypeOfTrust.WillTrustOrIntestacyTrust, _)               => "willTrust"
@@ -155,13 +155,13 @@ class AddASettlorController @Inject() (
         case (TypeOfTrust.FlatManagementTrust, _)                     => "flatManagementTrust"
         case (TypeOfTrust.HeritageTrust, _)                           => "heritageTrust"
       }
-      request.messages(messagesApi)(s"trustDescription.$description")
+      request.messages(using messagesApi)(s"trustDescription.$description")
     }
 
     request.userAnswers.trustType.map(getDescription)
   }
 
-  private def migratingFromNonTaxableToTaxable(implicit request: DataRequest[AnyContent]): Boolean =
+  private def migratingFromNonTaxableToTaxable(using request: DataRequest[AnyContent]): Boolean =
     request.userAnswers.migratingFromNonTaxableToTaxable
 
 }

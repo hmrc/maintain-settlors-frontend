@@ -122,7 +122,7 @@ trait SettlorExtractor[T <: Settlor] {
       Success(answers)
     }
 
-  def extractIfDefined[A](value: Option[A], page: QuestionPage[A], answers: UserAnswers)(implicit
+  def extractIfDefined[A](value: Option[A], page: QuestionPage[A], answers: UserAnswers)(using
     writes: Writes[A]
   ): Try[UserAnswers] =
     value match {
@@ -135,7 +135,7 @@ trait SettlorExtractor[T <: Settlor] {
     answers: UserAnswers,
     yesNoPage: QuestionPage[Boolean],
     page: QuestionPage[A]
-  )(implicit writes: Writes[A]): Try[UserAnswers] =
+  )(using writes: Writes[A]): Try[UserAnswers] =
     optionalValue match {
       case Some(value) =>
         answers

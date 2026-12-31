@@ -41,7 +41,7 @@ class CompanyTypeController @Inject() (
   formProvider: CompanyTypeFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: CompanyTypeView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()

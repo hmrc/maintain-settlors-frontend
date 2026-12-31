@@ -17,8 +17,8 @@
 package models.settlors
 
 import models.{Address, BpMatchStatus, IndividualIdentification, Name, TypeOfTrust}
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -42,7 +42,7 @@ final case class DeceasedSettlor(
 
 object DeceasedSettlor extends SettlorReads {
 
-  implicit val reads: Reads[DeceasedSettlor] = ((__ \ Symbol("bpMatchStatus")).readNullable[BpMatchStatus] and
+  given reads: Reads[DeceasedSettlor] = ((__ \ Symbol("bpMatchStatus")).readNullable[BpMatchStatus] and
     (__ \ Symbol("name")).read[Name] and
     (__ \ Symbol("dateOfBirth")).readNullable[LocalDate] and
     (__ \ Symbol("dateOfDeath")).readNullable[LocalDate] and
@@ -54,7 +54,7 @@ object DeceasedSettlor extends SettlorReads {
       DeceasedSettlor(bpMatchStatus, name, dob, dod, nationality, countryOfResidence, nino, identification)
   }
 
-  implicit val writes: Writes[DeceasedSettlor] = (
+  given writes: Writes[DeceasedSettlor] = (
     (__ \ Symbol("bpMatchStatus")).writeNullable[BpMatchStatus] and
       (__ \ Symbol("name")).write[Name] and
       (__ \ Symbol("dateOfBirth")).writeNullable[LocalDate] and

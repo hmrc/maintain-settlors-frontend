@@ -20,7 +20,7 @@ import base.SpecBase
 import models.Constant.GB
 import models.TypeOfTrust.EmployeeRelated
 import models.{CompanyType, NonUkAddress, UkAddress}
-import pages.business._
+import pages.business.*
 
 import java.time.LocalDate
 

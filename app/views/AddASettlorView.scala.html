@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import models.AddASettlor
 @import viewmodels.addAnother.AddRow
 @import viewmodels.RadioOption
@@ -36,21 +36,21 @@
 )
 
 @(
-    form: Form[_],
+    form: Form[?],
     trustDescription: Option[String],
     inProgressSettlors: Seq[AddRow],
     completeSettlors: Seq[AddRow],
     heading: String,
     maxedOut: List[String],
     migrating: Boolean
-)(implicit request: RequestHeader, messages: Messages)
+)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}$heading",
     showBackLink = true
 ) {
 
-    @formHelper(action = AddASettlorController.submit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = _root_.controllers.routes.AddASettlorController.submit(), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors, AddASettlor.options)
 

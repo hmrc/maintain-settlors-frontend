@@ -41,7 +41,7 @@ class CountryOfResidenceYesNoController @Inject() (
   repository: PlaybackRepository,
   @LivingSettlor navigator: Navigator,
   nameAction: NameRequiredAction
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("livingSettlor.countryOfResidenceYesNo")

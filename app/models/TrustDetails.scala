@@ -32,6 +32,6 @@ case class TrustDetails(
 
 object TrustDetails {
 
-  implicit val formats: Format[TrustDetails] = Json.format[TrustDetails]
+  given formats: Format[TrustDetails] = Json.format[TrustDetails]
 
 }

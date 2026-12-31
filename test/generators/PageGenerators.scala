@@ -21,7 +21,7 @@ import pages.individual.living.NamePage
 
 trait PageGenerators {
 
-  implicit lazy val arbitraryNamePage: Arbitrary[NamePage.type] =
+  given arbitraryNamePage: Arbitrary[NamePage.type] =
     Arbitrary(NamePage)
 
 }

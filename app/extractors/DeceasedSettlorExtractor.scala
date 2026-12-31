@@ -18,7 +18,7 @@ package extractors
 
 import models.settlors.DeceasedSettlor
 import models.{BpMatchStatus, NationalInsuranceNumber, NonUkAddress, UkAddress, UserAnswers}
-import pages.individual.deceased._
+import pages.individual.deceased.*
 import pages.{AdditionalSettlorsYesNoPage, QuestionPage}
 import play.api.libs.json.JsPath
 

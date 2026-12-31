@@ -17,7 +17,7 @@
 package controllers.business
 
 import config.annotations.BusinessSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.business.NameRequiredAction
 import forms.UkAddressFormProvider
 import models.{Mode, UkAddress}
@@ -42,7 +42,7 @@ class UkAddressController @Inject() (
   formProvider: UkAddressFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: UkAddressView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[UkAddress] = formProvider()

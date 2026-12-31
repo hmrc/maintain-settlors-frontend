@@ -38,7 +38,7 @@ class IndexController @Inject() (
   cacheRepository: PlaybackRepository,
   trustsConnector: TrustConnector,
   trustsStoreService: TrustsStoreService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val logger: Logger = Logger(getClass)

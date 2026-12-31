@@ -43,7 +43,7 @@ class CountryOfResidenceController @Inject() (
   @LivingSettlor navigator: Navigator,
   nameAction: NameRequiredAction,
   val countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[String] = formProvider.withPrefix("livingSettlor.countryOfResidence")

@@ -16,11 +16,11 @@
 
 package forms
 
-import forms.helpers.WhitespaceHelper._
+import forms.helpers.WhitespaceHelper.*
 import forms.mappings.Mappings
 import models.Name
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
@@ -55,7 +55,9 @@ class NameFormProvider @Inject() extends Mappings {
             regexp(Validation.nameRegex, s"$prefix.error.lastName.invalid")
           )
         )
-    )(Name.apply)(Name.unapply)
+    )(Name.apply) { name =>
+      Some((name.firstName, name.middleName, name.lastName))
+    }
   )
 
 }

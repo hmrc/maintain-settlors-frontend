@@ -43,10 +43,10 @@ class UtrController @Inject() (
   view: UtrView,
   @BusinessSettlor navigator: Navigator,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  private def form(utrs: List[String])(implicit request: SettlorNameRequest[AnyContent]): Form[String] =
+  private def form(utrs: List[String])(using request: SettlorNameRequest[AnyContent]): Form[String] =
     formProvider.apply("businessSettlor.utr", request.userAnswers.identifier, utrs)
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
@@ -68,7 +68,7 @@ class UtrController @Inject() (
           form(utrs)
             .bindFromRequest()
             .fold(
-              (formWithErrors: Form[_]) =>
+              (formWithErrors: Form[?]) =>
                 Future.successful(BadRequest(view(formWithErrors, request.settlorName, mode))),
               value =>
                 for {

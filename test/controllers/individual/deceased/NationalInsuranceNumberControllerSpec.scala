@@ -21,7 +21,7 @@ import config.annotations.DeceasedSettlor
 import forms.NationalInsuranceNumberFormProvider
 import models.Name
 import navigation.Navigator
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.mockito.MockitoSugar
@@ -29,7 +29,7 @@ import pages.individual.deceased.{NamePage, NationalInsuranceNumberPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustServiceImpl
 import views.html.individual.deceased.NationalInsuranceNumberView
 
@@ -48,7 +48,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with MockitoSugar w
 
   override protected def beforeEach(): Unit = {
     reset(mockTrustsService)
-    when(mockTrustsService.getIndividualNinos(any(), any(), any())(any(), any()))
+    when(mockTrustsService.getIndividualNinos(any(), any(), any())(using any(), any()))
       .thenReturn(Future.successful(Nil))
   }
 
@@ -71,9 +71,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with MockitoSugar w
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name.displayName)(request, messages).toString
+        view(form, name.displayName)(using request, messages).toString
 
-      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(any(), any())
+      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(using any(), any())
 
       application.stop()
     }
@@ -101,16 +101,16 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with MockitoSugar w
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("answer"), name.displayName)(request, messages).toString
+        view(form.fill("answer"), name.displayName)(using request, messages).toString
 
-      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(any(), any())
+      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(using any(), any())
 
       application.stop()
     }
 
     "redirect to the next page when valid data is submitted" in {
 
-      when(playbackRepository.set(any())) thenReturn Future.successful(true)
+      when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
         .overrides(
@@ -127,7 +127,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with MockitoSugar w
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(any(), any())
+      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(using any(), any())
 
       application.stop()
     }
@@ -152,9 +152,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with MockitoSugar w
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName)(request, messages).toString
+        view(boundForm, name.displayName)(using request, messages).toString
 
-      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(any(), any())
+      verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(using any(), any())
 
       application.stop()
     }

@@ -23,15 +23,15 @@ import models.BpMatchStatus.{FailedToMatch, FullyMatched}
 import models.TaskStatus.Completed
 import models.settlors.{DeceasedSettlor, IndividualSettlor, Settlors}
 import models.{BpMatchStatus, Name, NationalInsuranceNumber, UserAnswers}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.mockito.MockitoSugar
 import pages.AdditionalSettlorsYesNoPage
-import pages.individual.deceased._
+import pages.individual.deceased.*
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 import uk.gov.hmrc.http.HttpResponse
@@ -140,7 +140,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(List(individualSettlor), Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -159,7 +159,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = true,
               isDateOfDeathRecorded = true
-            )(request, messages).toString
+            )(using request, messages).toString
         }
 
         "01 match status and date of death is not known to ETMP" in {
@@ -176,7 +176,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(List(individualSettlor), Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -195,7 +195,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = true,
               isDateOfDeathRecorded = false
-            )(request, messages).toString
+            )(using request, messages).toString
         }
 
         "not a 01 match status" in {
@@ -212,7 +212,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(List(individualSettlor), Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -231,7 +231,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = false,
               isDateOfDeathRecorded = true
-            )(request, messages).toString
+            )(using request, messages).toString
         }
       }
 
@@ -251,7 +251,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -270,7 +270,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = true,
               isDateOfDeathRecorded = true
-            )(request, messages).toString
+            )(using request, messages).toString
         }
 
         "01 match status and date of death is not known to ETMP" in {
@@ -287,7 +287,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -306,7 +306,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = true,
               isDateOfDeathRecorded = false
-            )(request, messages).toString
+            )(using request, messages).toString
         }
 
         "not a 01 match status" in {
@@ -323,7 +323,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
             )
             .build()
 
-          when(mockService.getSettlors(any())(any(), any()))
+          when(mockService.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, Nil, Some(deceasedSettlor(matchStatus)))))
 
           val request = FakeRequest(GET, checkDetailsRoute)
@@ -342,7 +342,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
               name.displayName,
               is01MatchStatus = false,
               isDateOfDeathRecorded = true
-            )(request, messages).toString
+            )(using request, messages).toString
         }
       }
     }
@@ -358,9 +358,9 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
           .overrides(bind[TrustService].toInstance(mockTrustService))
           .build()
 
-      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(any(), any()))
+      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
-      when(mockTrustService.getSettlors(any())(any(), any()))
+      when(mockTrustService.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(List(individualSettlor), Nil, Some(deceasedSettlor()))))
 
       val request = FakeRequest(POST, submitDetailsRoute)
@@ -385,9 +385,9 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
           .overrides(bind[TrustService].toInstance(mockTrustService))
           .build()
 
-      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(any(), any()))
+      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
-      when(mockTrustService.getSettlors(any())(any(), any()))
+      when(mockTrustService.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(Nil, Nil, Some(deceasedSettlor()))))
 
       val request = FakeRequest(POST, submitDetailsRoute)
@@ -414,11 +414,11 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
           .overrides(bind[TrustStoreConnector].toInstance(mockTrustStoreConnector))
           .build()
 
-      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(any(), any()))
+      when(mockTrustConnector.amendDeceasedSettlor(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
-      when(mockTrustService.getSettlors(any())(any(), any()))
+      when(mockTrustService.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(Nil, Nil, Some(deceasedSettlor()))))
-      when(mockTrustStoreConnector.updateTaskStatus(any(), any())(any(), any()))
+      when(mockTrustStoreConnector.updateTaskStatus(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val request = FakeRequest(POST, submitDetailsRoute)
@@ -429,7 +429,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
 
       redirectLocation(result).value mustEqual finishedRoute
 
-      verify(mockTrustStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+      verify(mockTrustStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using any(), any())
 
       application.stop()
     }

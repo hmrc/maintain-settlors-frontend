@@ -35,8 +35,8 @@ class MentalCapacityYesNoViewSpec extends OptionsViewBehaviours {
 
     val view = viewFor[MentalCapacityYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, NormalMode, name.displayName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, NormalMode, name.displayName)(using fakeRequest, messages)
 
     val options = List(
       RadioOption(id = "value-yes", value = YesNoDontKnow.Yes.toString, messageKey = "site.yes"),

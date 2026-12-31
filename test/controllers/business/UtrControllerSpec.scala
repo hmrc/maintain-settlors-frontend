@@ -21,14 +21,14 @@ import config.annotations.BusinessSettlor
 import forms.UtrFormProvider
 import models.{NormalMode, UserAnswers}
 import navigation.Navigator
-import org.mockito.ArgumentMatchers._
-import org.mockito.Mockito._
+import org.mockito.ArgumentMatchers.*
+import org.mockito.Mockito.*
 import org.scalatestplus.mockito.MockitoSugar
 import pages.business.{NamePage, UtrPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustServiceImpl
 import views.html.business.UtrView
 
@@ -51,7 +51,7 @@ class UtrControllerSpec extends SpecBase with MockitoSugar {
 
   val mockTrustsService: TrustServiceImpl = mock[TrustServiceImpl]
 
-  when(mockTrustsService.getBusinessUtrs(any(), any())(any(), any()))
+  when(mockTrustsService.getBusinessUtrs(any(), any())(using any(), any()))
     .thenReturn(Future.successful(Nil))
 
   "Utr Controller" must {
@@ -71,7 +71,7 @@ class UtrControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name, NormalMode)(request, messages).toString
+        view(form, name, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -93,14 +93,14 @@ class UtrControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), name, NormalMode)(request, messages).toString
+        view(form.fill(validAnswer), name, NormalMode)(using request, messages).toString
 
       application.stop()
     }
 
     "redirect to the next page when valid data is submitted" in {
 
-      when(playbackRepository.set(any())) thenReturn Future.successful(true)
+      when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers.set(UtrPage, validAnswer).success.value))
         .overrides(
@@ -139,7 +139,7 @@ class UtrControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name, NormalMode)(request, messages).toString
+        view(boundForm, name, NormalMode)(using request, messages).toString
 
       application.stop()
     }

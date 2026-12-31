@@ -16,7 +16,7 @@
 
 package generators
 
-import models._
+import models.*
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
 import pages.individual.living.NamePage
@@ -24,7 +24,7 @@ import play.api.libs.json.{JsValue, Json}
 
 trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
 
-  implicit lazy val arbitraryNameUserAnswersEntry: Arbitrary[(NamePage.type, JsValue)] =
+  given arbitraryNameUserAnswersEntry: Arbitrary[(NamePage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[NamePage.type]

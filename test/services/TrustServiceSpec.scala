@@ -17,7 +17,7 @@
 package services
 
 import connectors.TrustConnector
-import models.settlors._
+import models.settlors.*
 import models.{CombinedPassportOrIdCard, Name, NationalInsuranceNumber, RemoveSettlor, SettlorType}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
@@ -29,7 +29,7 @@ import play.api.http.Status.OK
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 
 import java.time.LocalDate
-import scala.concurrent.ExecutionContext.Implicits._
+import scala.concurrent.ExecutionContext.Implicits.*
 import scala.concurrent.duration.Duration
 import scala.concurrent.{Await, Future}
 
@@ -39,7 +39,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
   val service = new TrustServiceImpl(mockConnector)
 
-  implicit val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   val individualSettlor: IndividualSettlor = IndividualSettlor(
     name = Name(
@@ -84,7 +84,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
     "get settlors" in {
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             Settlors(List(individualSettlor), List(businessSettlor), Some(deceasedSettlor))
@@ -102,7 +102,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
       val index = 0
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(List(individualSettlor), List(businessSettlor), Some(deceasedSettlor))))
 
       whenReady(service.getIndividualSettlor(identifier, index)) {
@@ -120,7 +120,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
     "remove settlor" in {
 
-      when(mockConnector.removeSettlor(any(), any())(any(), any()))
+      when(mockConnector.removeSettlor(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val individualSettlor: RemoveSettlor =
@@ -145,7 +145,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
         "when no businesses" in {
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, Nil, None)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None), Duration.Inf)
@@ -159,7 +159,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             businessSettlor.copy(utr = None)
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, businesses, None)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None), Duration.Inf)
@@ -173,7 +173,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             businessSettlor.copy(utr = Some("utr"))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, businesses, None)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, Some(0)), Duration.Inf)
@@ -191,7 +191,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             businessSettlor.copy(utr = Some("utr2"))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, businesses, None)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None), Duration.Inf)
@@ -206,7 +206,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             businessSettlor.copy(utr = Some("utr2"))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, businesses, None)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, Some(0)), Duration.Inf)
@@ -222,7 +222,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
 
         "when no individuals" in {
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(Nil, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -236,7 +236,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             individualSettlor.copy(identification = None)
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(individuals, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -252,7 +252,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             )
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(individuals, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -266,7 +266,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             individualSettlor.copy(identification = Some(NationalInsuranceNumber("nino")))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(individuals, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, Some(0), adding = false), Duration.Inf)
@@ -284,7 +284,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             individualSettlor.copy(identification = Some(NationalInsuranceNumber("nino2")))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(individuals, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -299,7 +299,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             individualSettlor.copy(identification = Some(NationalInsuranceNumber("nino3")))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(
               Future.successful(
                 Settlors(
@@ -322,7 +322,7 @@ class TrustServiceSpec extends AnyFreeSpec with MockitoSugar with Matchers with 
             individualSettlor.copy(identification = Some(NationalInsuranceNumber("nino2")))
           )
 
-          when(mockConnector.getSettlors(any())(any(), any()))
+          when(mockConnector.getSettlors(any())(using any(), any()))
             .thenReturn(Future.successful(Settlors(individuals, Nil, None)))
 
           val result = Await.result(service.getIndividualNinos(identifier, Some(0), adding = false), Duration.Inf)

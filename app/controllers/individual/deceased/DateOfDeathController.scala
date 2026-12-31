@@ -45,7 +45,7 @@ class DateOfDeathController @Inject() (
   view: DateOfDeathView,
   trustsConnector: TrustConnector,
   appConfig: FrontendAppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form(trustStartDate: LocalDate, minDate: (LocalDate, String)) =
@@ -78,7 +78,7 @@ class DateOfDeathController @Inject() (
     }
   }
 
-  private def minDate(implicit request: SettlorNameRequest[AnyContent]): (LocalDate, String) =
+  private def minDate(using request: SettlorNameRequest[AnyContent]): (LocalDate, String) =
     request.userAnswers.get(DateOfBirthPage) match {
       case Some(dateOfBirth) =>
         (dateOfBirth, "beforeDateOfBirth")

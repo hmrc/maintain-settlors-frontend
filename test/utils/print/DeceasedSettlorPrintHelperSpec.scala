@@ -20,7 +20,7 @@ import base.SpecBase
 import models.BpMatchStatus.{FailedToMatch, FullyMatched}
 import models.{BpMatchStatus, Name, NonUkAddress, UkAddress, UserAnswers}
 import pages.AdditionalSettlorsYesNoPage
-import pages.individual.deceased._
+import pages.individual.deceased.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

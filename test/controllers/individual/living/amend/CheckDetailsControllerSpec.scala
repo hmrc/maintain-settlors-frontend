@@ -24,10 +24,10 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.mockito.MockitoSugar
-import pages.individual.living._
+import pages.individual.living.*
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import uk.gov.hmrc.http.HttpResponse
 import utils.print.IndividualSettlorPrintHelper
@@ -74,7 +74,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
 
         val mockTrustService: TrustService = mock[TrustService]
 
-        when(mockTrustService.getIndividualSettlor(any(), any())(any(), any()))
+        when(mockTrustService.getIndividualSettlor(any(), any())(using any(), any()))
           .thenReturn(
             Future.successful(
               IndividualSettlor(name, None, None, None, None, None, None, date, provisional = provisional)
@@ -96,7 +96,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(answerSection, index)(request, messages).toString
+          view(answerSection, index)(using request, messages).toString
       }
 
       ".renderFromUserAnswers" in {
@@ -114,7 +114,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(answerSection, index)(request, messages).toString
+          view(answerSection, index)(using request, messages).toString
       }
     }
 
@@ -122,7 +122,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
 
       val mockTrustConnector: TrustConnector = mock[TrustConnector]
 
-      when(mockTrustConnector.amendIndividualSettlor(any(), any(), any())(any(), any()))
+      when(mockTrustConnector.amendIndividualSettlor(any(), any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))

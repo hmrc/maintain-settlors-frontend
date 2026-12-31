@@ -17,18 +17,16 @@
 package utils.print
 
 import com.google.inject.Inject
-import controllers.individual.living.add.{routes => addRts}
-import controllers.individual.living.{routes => rts}
+import controllers.individual.living.add.routes as addRts
+import controllers.individual.living.routes as rts
 import models.{CheckMode, Mode, NormalMode, UserAnswers}
-import pages.individual.living._
+import pages.individual.living.*
 import play.api.i18n.Messages
 import viewmodels.{AnswerRow, AnswerSection}
 
 class IndividualSettlorPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def apply(userAnswers: UserAnswers, adding: Boolean, settlorName: String)(implicit
-    messages: Messages
-  ): AnswerSection = {
+  def apply(userAnswers: UserAnswers, adding: Boolean, settlorName: String)(using messages: Messages): AnswerSection = {
 
     val bound = answerRowConverter.bind(userAnswers, settlorName)
 

@@ -27,10 +27,10 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustService {
 
-  override def getSettlors(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] =
+  override def getSettlors(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] =
     connector.getSettlors(utr)
 
-  override def getIndividualSettlor(utr: String, index: Int)(implicit
+  override def getIndividualSettlor(utr: String, index: Int)(using
     hc: HeaderCarrier,
     ex: ExecutionContext
   ): Future[IndividualSettlor] =
@@ -38,22 +38,22 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
 
   override def getDeceasedSettlor(
     utr: String
-  )(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]] =
+  )(using hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]] =
     connector.getSettlors(utr).map(_.deceased)
 
-  override def getBusinessSettlor(utr: String, index: Int)(implicit
+  override def getBusinessSettlor(utr: String, index: Int)(using
     hc: HeaderCarrier,
     ex: ExecutionContext
   ): Future[BusinessSettlor] =
     getSettlors(utr).map(_.settlorCompany(index))
 
-  override def removeSettlor(utr: String, settlor: RemoveSettlor)(implicit
+  override def removeSettlor(utr: String, settlor: RemoveSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] =
     connector.removeSettlor(utr, settlor)
 
-  override def getBusinessUtrs(identifier: String, index: Option[Int])(implicit
+  override def getBusinessUtrs(identifier: String, index: Option[Int])(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]] =
@@ -63,7 +63,7 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
         .flatMap(_._1.utr)
     )
 
-  override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]] =
@@ -93,31 +93,31 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
 @ImplementedBy(classOf[TrustServiceImpl])
 trait TrustService {
 
-  def getSettlors(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors]
+  def getSettlors(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors]
 
-  def getIndividualSettlor(utr: String, index: Int)(implicit
+  def getIndividualSettlor(utr: String, index: Int)(using
     hc: HeaderCarrier,
     ex: ExecutionContext
   ): Future[IndividualSettlor]
 
-  def getDeceasedSettlor(utr: String)(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]]
+  def getDeceasedSettlor(utr: String)(using hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]]
 
-  def getBusinessSettlor(utr: String, index: Int)(implicit
+  def getBusinessSettlor(utr: String, index: Int)(using
     hc: HeaderCarrier,
     ex: ExecutionContext
   ): Future[BusinessSettlor]
 
-  def removeSettlor(utr: String, settlor: RemoveSettlor)(implicit
+  def removeSettlor(utr: String, settlor: RemoveSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse]
 
-  def getBusinessUtrs(identifier: String, index: Option[Int])(implicit
+  def getBusinessUtrs(identifier: String, index: Option[Int])(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]]
 
-  def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]]

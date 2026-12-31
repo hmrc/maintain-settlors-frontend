@@ -18,7 +18,7 @@ package connectors
 
 import base.SpecBase
 import com.github.tomakehurst.wiremock.WireMockServer
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig
 import generators.Generators
 import models.DeedOfVariation.PreviouslyAbsoluteInterestUnderWill
@@ -30,7 +30,7 @@ import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, Inside}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks.forAll
 import play.api.libs.json.{JsBoolean, Json}
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 
 import java.time.LocalDate
@@ -43,7 +43,7 @@ class TrustConnectorSpec
     with BeforeAndAfterAll
     with BeforeAndAfterEach
     with IntegrationPatience {
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   protected val server: WireMockServer = new WireMockServer(wireMockConfig().dynamicPort())
 
@@ -152,7 +152,7 @@ class TrustConnectorSpec
           Seq(
             "microservice.services.trusts.port" -> server.port(),
             "auditing.enabled"                  -> false
-          ): _*
+          )*
         )
         .build()
 
@@ -194,7 +194,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -257,7 +257,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -292,7 +292,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -317,7 +317,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -346,7 +346,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -371,7 +371,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -400,7 +400,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -425,7 +425,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -454,7 +454,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -479,7 +479,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -508,7 +508,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -533,7 +533,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -563,7 +563,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -595,7 +595,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -620,7 +620,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -652,7 +652,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -681,7 +681,7 @@ class TrustConnectorSpec
               Seq(
                 "microservice.services.trusts.port" -> server.port(),
                 "auditing.enabled"                  -> false
-              ): _*
+              )*
             )
             .build()
 
@@ -716,7 +716,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -747,7 +747,7 @@ class TrustConnectorSpec
             Seq(
               "microservice.services.trusts.port" -> server.port(),
               "auditing.enabled"                  -> false
-            ): _*
+            )*
           )
           .build()
 

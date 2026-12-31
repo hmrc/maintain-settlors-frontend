@@ -27,7 +27,7 @@ import scala.reflect.ClassTag
 
 trait ViewSpecBase extends SpecBase {
 
-  def viewFor[A](data: Option[UserAnswers] = None)(implicit tag: ClassTag[A]): A = {
+  def viewFor[A](data: Option[UserAnswers] = None)(using tag: ClassTag[A]): A = {
     val application = applicationBuilder(data).build()
     val view        = application.injector.instanceOf[A]
     application.stop()
@@ -37,7 +37,7 @@ trait ViewSpecBase extends SpecBase {
   def asDocument(html: Html): Document = Jsoup.parse(html.toString())
 
   def assertEqualsMessage(doc: Document, cssSelector: String, expectedMessageKey: String, args: Any*): Assertion =
-    assertEqualsValue(doc, cssSelector, ViewUtils.breadcrumbTitle(messages(expectedMessageKey, args: _*)))
+    assertEqualsValue(doc, cssSelector, ViewUtils.breadcrumbTitle(messages(expectedMessageKey, args*)))
 
   def assertDoesNotContainText(doc: Document, text: String): Assertion =
     assert(!doc.toString.contains(text), "\n\ntext " + text + " was rendered on the page.\n")
@@ -71,7 +71,7 @@ trait ViewSpecBase extends SpecBase {
   def assertPageTitleEqualsMessage(doc: Document, expectedMessageKey: String, args: Any*): Assertion = {
     val headers = doc.getElementsByTag("h1")
 
-    val expected = messages(expectedMessageKey, args: _*).replaceAll("&nbsp;", " ")
+    val expected = messages(expectedMessageKey, args*).replaceAll("&nbsp;", " ")
 
     headers.size                                 mustBe 1
     headers.first.text.replaceAll("\u00a0", " ") mustBe expected
@@ -88,7 +88,7 @@ trait ViewSpecBase extends SpecBase {
 
     val expectedCaption = messages(s"$expectedMessageKey.caption", captionParam)
 
-    val expectedHeading = messages(s"$expectedMessageKey.heading", args: _*)
+    val expectedHeading = messages(s"$expectedMessageKey.heading", args*)
 
     val expected = s"$expectedCaption $expectedHeading"
       .replaceAll("&nbsp;", " ")
@@ -111,7 +111,7 @@ trait ViewSpecBase extends SpecBase {
     val expectedCaption =
       s"${messages(s"$expectedMessageKey.caption.hidden")} ${messages(s"$expectedMessageKey.caption", captionParam)}"
 
-    val expectedHeading = messages(s"$expectedMessageKey.heading", args: _*)
+    val expectedHeading = messages(s"$expectedMessageKey.heading", args*)
 
     val expected = s"$expectedCaption $expectedHeading"
       .replaceAll("&nbsp;", " ")

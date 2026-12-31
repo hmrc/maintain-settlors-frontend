@@ -26,8 +26,8 @@ import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.{EitherValues, RecoverMethods}
 import play.api.inject.bind
 import play.api.mvc.AnyContent
-import play.api.test.Helpers._
-import uk.gov.hmrc.auth.core._
+import play.api.test.Helpers.*
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -49,9 +49,9 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     )
   )
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier()
+  private given hc: HeaderCarrier = HeaderCarrier()
 
-  implicit private val dataRequest: DataRequest[AnyContent] =
+  private given dataRequest: DataRequest[AnyContent] =
     DataRequest[AnyContent](fakeRequest, emptyUserAnswers, AgentUser("internalId", enrolments, "SomeVal"))
 
   type RetrievalType = Option[String] ~ Option[AffinityGroup] ~ Enrolments
@@ -61,7 +61,8 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
   "invoking authenticateForUtr" when {
     "user is authenticated"                must {
       "return the data request" in {
-        when(trustAuthConnector.authorisedUrlFor(any())(any(), any())).thenReturn(Future.successful(TrustAuthAllowed()))
+        when(trustAuthConnector.authorisedUrlFor(any())(using any(), any()))
+          .thenReturn(Future.successful(TrustAuthAllowed()))
 
         val app = buildApp
 
@@ -74,7 +75,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     }
     "user requires additional action"      must {
       "redirect to desired url" in {
-        when(trustAuthConnector.authorisedUrlFor(any())(any(), any()))
+        when(trustAuthConnector.authorisedUrlFor(any())(using any(), any()))
           .thenReturn(Future.successful(TrustAuthDenied("some-url")))
 
         val app = buildApp
@@ -90,7 +91,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     }
     "an internal server error is returned" must {
       "return an internal server error result" in {
-        when(trustAuthConnector.authorisedUrlFor(any())(any(), any()))
+        when(trustAuthConnector.authorisedUrlFor(any())(using any(), any()))
           .thenReturn(Future.successful(TrustAuthInternalServerError))
 
         val app = buildApp
@@ -108,7 +109,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
   "invoking authenticateAgent" when {
     "user is authenticated"                must {
       "return the data request" in {
-        when(trustAuthConnector.agentIsAuthorised()(any(), any()))
+        when(trustAuthConnector.agentIsAuthorised()(using any(), any()))
           .thenReturn(Future.successful(TrustAuthAgentAllowed("SomeARN")))
 
         val app = buildApp
@@ -122,7 +123,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     }
     "user requires additional action"      must {
       "redirect to desired url" in {
-        when(trustAuthConnector.agentIsAuthorised()(any(), any()))
+        when(trustAuthConnector.agentIsAuthorised()(using any(), any()))
           .thenReturn(Future.successful(TrustAuthDenied("some-url")))
 
         val app = buildApp
@@ -138,7 +139,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     }
     "an internal server error is returned" must {
       "return an internal server error result" in {
-        when(trustAuthConnector.agentIsAuthorised()(any(), any()))
+        when(trustAuthConnector.agentIsAuthorised()(using any(), any()))
           .thenReturn(Future.successful(TrustAuthInternalServerError))
 
         val app = buildApp

@@ -37,8 +37,8 @@ object SettlorType extends Enumerable.Implicits {
     RadioOption(prefix, value.toString)
   }
 
-  implicit val enumerable: Enumerable[SettlorType] =
-    Enumerable(values.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[SettlorType] =
+    Enumerable(values.map(v => v.toString -> v)*)
 
   val writesToTrusts: Writes[SettlorType] = Writes {
     case IndividualSettlor => JsString("settlor")

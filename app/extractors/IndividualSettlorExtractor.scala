@@ -22,7 +22,7 @@ import models.{
   YesNoDontKnow
 }
 import pages.QuestionPage
-import pages.individual.living._
+import pages.individual.living.*
 import play.api.libs.json.JsPath
 
 import java.time.LocalDate

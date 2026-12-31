@@ -28,7 +28,7 @@ import pages.individual.living.{NamePage, UkAddressPage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.individual.living.UkAddressView
 
 import scala.concurrent.Future
@@ -61,7 +61,7 @@ class UkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, trusteeName.displayName, NormalMode)(request, messages).toString
+        view(form, trusteeName.displayName, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -87,14 +87,14 @@ class UkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), trusteeName.displayName, NormalMode)(request, messages).toString
+        view(form.fill(validAnswer), trusteeName.displayName, NormalMode)(using request, messages).toString
 
       application.stop()
     }
 
     "redirect to the next page when valid data is submitted" in {
 
-      when(playbackRepository.set(any())) thenReturn Future.successful(true)
+      when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -133,7 +133,7 @@ class UkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, trusteeName.displayName, NormalMode)(request, messages).toString
+        view(boundForm, trusteeName.displayName, NormalMode)(using request, messages).toString
 
       application.stop()
     }

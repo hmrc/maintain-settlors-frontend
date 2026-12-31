@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Writes}
 
 import java.time.LocalDate
@@ -25,12 +25,18 @@ case class RemoveSettlor(`type`: SettlorType, index: Int, endDate: LocalDate)
 
 object RemoveSettlor {
 
-  implicit val writes: Writes[RemoveSettlor] =
+  given writes: Writes[RemoveSettlor] =
     (
-      (JsPath \ "type").write[SettlorType](SettlorType.writesToTrusts) and
+      (JsPath \ "type").write[SettlorType](using SettlorType.writesToTrusts) and
         (JsPath \ "index").write[Int] and
         (JsPath \ "endDate").write[LocalDate]
-    ).apply(unlift(RemoveSettlor.unapply))
+    ).apply(removeSettlor =>
+      (
+        removeSettlor.`type`,
+        removeSettlor.index,
+        removeSettlor.endDate
+      )
+    )
 
   def apply(`type`: SettlorType, index: Int): RemoveSettlor = RemoveSettlor(`type`, index, LocalDate.now)
 

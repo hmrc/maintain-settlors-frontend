@@ -19,7 +19,7 @@ package services
 import base.SpecBase
 import connectors.TrustStoreConnector
 import models.TaskStatus.Completed
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures.whenReady
 import play.api.http.Status.OK
@@ -33,19 +33,19 @@ class TrustsStoreServiceSpec extends SpecBase {
 
   val featureFlagService = new TrustsStoreService(mockConnector)
 
-  implicit val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   ".updateTaskStatus" must {
     "call trusts store connector" in {
 
-      when(mockConnector.updateTaskStatus(any(), any())(any(), any()))
+      when(mockConnector.updateTaskStatus(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val result = featureFlagService.updateTaskStatus("identifier", Completed)
 
       whenReady(result) { res =>
         res.status mustBe OK
-        verify(mockConnector).updateTaskStatus(eqTo("identifier"), eqTo(Completed))(any(), any())
+        verify(mockConnector).updateTaskStatus(eqTo("identifier"), eqTo(Completed))(using any(), any())
       }
     }
   }

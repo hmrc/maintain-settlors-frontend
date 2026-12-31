@@ -19,7 +19,7 @@ package extractors
 import models.settlors.BusinessSettlor
 import models.{NonUkAddress, UkAddress, UserAnswers}
 import pages.QuestionPage
-import pages.business._
+import pages.business.*
 import play.api.libs.json.JsPath
 
 import java.time.LocalDate

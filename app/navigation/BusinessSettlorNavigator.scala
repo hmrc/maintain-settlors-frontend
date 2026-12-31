@@ -16,11 +16,11 @@
 
 package navigation
 
-import controllers.business.{routes => rts}
+import controllers.business.routes as rts
 import models.TypeOfTrust.EmployeeRelated
 import models.{Mode, NormalMode, TypeOfTrust, UserAnswers}
 import pages.Page
-import pages.business._
+import pages.business.*
 import play.api.mvc.Call
 
 import javax.inject.Inject

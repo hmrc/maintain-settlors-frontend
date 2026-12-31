@@ -24,7 +24,7 @@ import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.mockito.MockitoSugar
 import pages.individual.living.{IndexPage, NamePage, PassportOrIdCardDetailsPage}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 
 import java.time.LocalDate
 import scala.concurrent.Future
@@ -56,7 +56,7 @@ class PassportOrIdCardDetailsControllerSpec extends SpecBase with MockitoSugar w
 
   override def beforeEach(): Unit = {
     reset(playbackRepository)
-    when(playbackRepository.set(any())) thenReturn Future.successful(true)
+    when(playbackRepository.set(any())).thenReturn(Future.successful(true))
   }
 
   "PassportOrIdCardDetails Controller" must {

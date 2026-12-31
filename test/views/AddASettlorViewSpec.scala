@@ -42,7 +42,7 @@ class AddASettlorViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
   val view: AddASettlorView = viewFor[AddASettlorView](Some(emptyUserAnswers))
 
   def applyConfiguration(
-    form: Form[_],
+    form: Form[?],
     inProgressRows: Seq[AddRow],
     completeRows: Seq[AddRow],
     count: Int,
@@ -50,7 +50,7 @@ class AddASettlorViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
     migrating: Boolean
   ): HtmlFormat.Appendable = {
     val title = if (count > 1) s"The trust has $count settlors" else "Add a settlor"
-    view.apply(form, None, inProgressRows, completeRows, title, maxedOut, migrating)(fakeRequest, messages)
+    view.apply(form, None, inProgressRows, completeRows, title, maxedOut, migrating)(using fakeRequest, messages)
   }
 
   "AddASettlorView" when {
@@ -59,8 +59,8 @@ class AddASettlorViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
 
       val migrating: Boolean = true
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, None, Nil, Nil, "Add a settlor", Nil, migrating)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, None, Nil, Nil, "Add a settlor", Nil, migrating)(using fakeRequest, messages)
 
       "there are no settlors" must {
 
@@ -167,8 +167,8 @@ class AddASettlorViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
 
       val migrating: Boolean = false
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, None, Nil, Nil, "Add a settlor", Nil, migrating)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, None, Nil, Nil, "Add a settlor", Nil, migrating)(using fakeRequest, messages)
 
       "there are no settlors" must {
 

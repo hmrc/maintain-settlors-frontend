@@ -20,7 +20,7 @@ import base.SpecBase
 import models.Constant.GB
 import models.settlors.BusinessSettlor
 import models.{UkAddress, UserAnswers}
-import pages.business._
+import pages.business.*
 
 import java.time.LocalDate
 

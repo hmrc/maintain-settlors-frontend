@@ -20,8 +20,8 @@ import com.google.inject.Inject
 import config.FrontendAppConfig
 import models.requests.{AgentUser, IdentifierRequest, OrganisationUser}
 import play.api.Logger
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.*
+import play.api.mvc.Results.*
 import services.AuthenticationService
 import uk.gov.hmrc.auth.core.AffinityGroup.{Agent, Organisation}
 import uk.gov.hmrc.auth.core.Enrolments
@@ -39,10 +39,12 @@ trait IdentifierAction
 class AuthenticatedIdentifierAction @Inject() (
   config: FrontendAppConfig,
   trustsAuthFunctions: TrustsAuthorisedFunctions,
-  val parser: BodyParsers.Default,
-  playbackAuthenticationService: AuthenticationService
-)(implicit val executionContext: ExecutionContext)
-    extends IdentifierAction {
+  override val parser: BodyParsers.Default,
+  playbackAuthenticationService: AuthenticationService,
+  override protected val executionContext: ExecutionContext
+) extends IdentifierAction {
+
+  private given ec: ExecutionContext = executionContext
 
   private val logger: Logger = Logger(getClass)
 
@@ -50,33 +52,46 @@ class AuthenticatedIdentifierAction @Inject() (
     internalId: String,
     enrolments: Enrolments,
     block: IdentifierRequest[A] => Future[Result]
-  )(implicit request: Request[A], hc: HeaderCarrier) =
+  )(using request: Request[A], hc: HeaderCarrier): Future[Result] =
+    playbackAuthenticationService.authenticateAgent().flatMap {
+      case Right(arn) =>
+        block(IdentifierRequest(request, AgentUser(internalId, enrolments, arn)))
 
-    playbackAuthenticationService.authenticateAgent() flatMap {
-      case Right(arn)           => block(IdentifierRequest(request, AgentUser(internalId, enrolments, arn)))
-      case Left(result: Result) => Future.successful(result)
+      case Left(result: Result) =>
+        Future.successful(result)
     }
 
-  override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] = {
+  override def invokeBlock[A](
+    request: Request[A],
+    block: IdentifierRequest[A] => Future[Result]
+  ): Future[Result] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier =
+      HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
-    val retrievals = Retrievals.internalId and
-      Retrievals.affinityGroup and
-      Retrievals.allEnrolments
+    val retrievals =
+      Retrievals.internalId and
+        Retrievals.affinityGroup and
+        Retrievals.allEnrolments
 
-    trustsAuthFunctions.authorised().retrieve(retrievals) {
-      case Some(internalId) ~ Some(Agent) ~ enrolments        =>
-        authoriseAgent(internalId, enrolments, block)(request, hc)
-      case Some(internalId) ~ Some(Organisation) ~ enrolments =>
-        block(IdentifierRequest(request, OrganisationUser(internalId, enrolments)))
-      case Some(_) ~ _ ~ _                                    =>
-        logger.info(s"[Session ID: ${Session.id(hc)}] Unauthorised due to affinityGroup being Individual")
-        Future.successful(Redirect(controllers.routes.UnauthorisedController.onPageLoad()))
-      case _                                                  =>
-        logger.warn(s"[Session ID: ${Session.id(hc)}] Unable to retrieve internal id")
-        throw new UnauthorizedException("Unable to retrieve internal Id")
-    } recover trustsAuthFunctions.recoverFromAuthorisation
+    trustsAuthFunctions
+      .authorised()
+      .retrieve(retrievals) {
+        case Some(internalId) ~ Some(Agent) ~ enrolments =>
+          authoriseAgent(internalId, enrolments, block)(using request, hc)
+
+        case Some(internalId) ~ Some(Organisation) ~ enrolments =>
+          block(IdentifierRequest(request, OrganisationUser(internalId, enrolments)))
+
+        case Some(_) ~ _ ~ _ =>
+          logger.info(s"[Session ID: ${Session.id(hc)}] Unauthorised due to affinityGroup being Individual")
+          Future.successful(Redirect(controllers.routes.UnauthorisedController.onPageLoad()))
+
+        case _ =>
+          logger.warn(s"[Session ID: ${Session.id(hc)}] Unable to retrieve internal id")
+          throw new UnauthorizedException("Unable to retrieve internal Id")
+      }
+      .recover(trustsAuthFunctions.recoverFromAuthorisation)
   }
 
 }

@@ -17,10 +17,10 @@
 package utils.print
 
 import base.SpecBase
-import controllers.individual.living.add.{routes => addRts}
-import controllers.individual.living.{routes => rts}
-import models._
-import pages.individual.living._
+import controllers.individual.living.add.routes as addRts
+import controllers.individual.living.routes as rts
+import models.*
+import pages.individual.living.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

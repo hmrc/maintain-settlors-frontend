@@ -17,7 +17,7 @@
 package controllers.individual.deceased
 
 import config.annotations.DeceasedSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.deceased.NameRequiredAction
 import forms.NationalInsuranceNumberFormProvider
 import navigation.Navigator
@@ -43,7 +43,7 @@ class NationalInsuranceNumberController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NationalInsuranceNumberView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form(ninos: List[String]): Form[String] =

@@ -29,7 +29,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.individual.living.AddressYesNoView
 
@@ -66,7 +66,7 @@ class AddressYesNoControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, trusteeName, NormalMode)(request, messages).toString
+        view(form, trusteeName, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -86,7 +86,7 @@ class AddressYesNoControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), trusteeName, NormalMode)(request, messages).toString
+        view(form.fill(true), trusteeName, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -95,7 +95,7 @@ class AddressYesNoControllerSpec extends SpecBase with MockitoSugar {
 
       val mockPlaybackRepository = mock[PlaybackRepository]
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -134,7 +134,7 @@ class AddressYesNoControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, trusteeName, NormalMode)(request, messages).toString
+        view(boundForm, trusteeName, NormalMode)(using request, messages).toString
 
       application.stop()
     }

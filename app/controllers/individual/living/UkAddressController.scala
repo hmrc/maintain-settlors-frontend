@@ -17,7 +17,7 @@
 package controllers.individual.living
 
 import config.annotations.LivingSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import forms.UkAddressFormProvider
 import models.Mode
@@ -41,7 +41,7 @@ class UkAddressController @Inject() (
   formProvider: UkAddressFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: UkAddressView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()

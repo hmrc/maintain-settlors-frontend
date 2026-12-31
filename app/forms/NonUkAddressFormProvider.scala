@@ -16,11 +16,11 @@
 
 package forms
 
-import forms.helpers.WhitespaceHelper._
+import forms.helpers.WhitespaceHelper.*
 import forms.mappings.Mappings
 import models.NonUkAddress
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
@@ -66,7 +66,9 @@ class NonUkAddressFormProvider @Inject() extends Mappings {
               nonEmptyString("country", "nonUkAddress.error.country.required")
             )
           )
-    )(NonUkAddress.apply)(NonUkAddress.unapply)
+    )(NonUkAddress.apply) { nonUkAddress =>
+      Some((nonUkAddress.line1, nonUkAddress.line2, nonUkAddress.line3, nonUkAddress.country))
+    }
   )
 
 }

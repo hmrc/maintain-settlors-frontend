@@ -34,7 +34,7 @@ class NameRequiredAction @Inject() (val executionContext: ExecutionContext, val 
   private def getName[A](request: DataRequest[A]): String =
     request.userAnswers.get(NamePage) match {
       case Some(name) => name
-      case _          => request.messages(messagesApi)("businessSettlor.name.default")
+      case _          => request.messages(using messagesApi)("businessSettlor.name.default")
     }
 
 }

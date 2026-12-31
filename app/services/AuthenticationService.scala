@@ -22,20 +22,20 @@ import handlers.ErrorHandler
 import models.requests.DataRequest
 import models.{TrustAuthAgentAllowed, TrustAuthAllowed, TrustAuthDenied}
 import play.api.Logger
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.*
+import play.api.mvc.Results.*
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.Session
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class AuthenticationServiceImpl @Inject() (errorHandler: ErrorHandler, trustAuthConnector: TrustAuthConnector)(implicit
+class AuthenticationServiceImpl @Inject() (errorHandler: ErrorHandler, trustAuthConnector: TrustAuthConnector)(using
   ec: ExecutionContext
 ) extends AuthenticationService {
 
   private val logger: Logger = Logger(getClass)
 
-  override def authenticateAgent[A]()(implicit request: Request[A], hc: HeaderCarrier): Future[Either[Result, String]] =
+  override def authenticateAgent[A]()(using request: Request[A], hc: HeaderCarrier): Future[Either[Result, String]] =
     trustAuthConnector.agentIsAuthorised().flatMap {
       case TrustAuthAgentAllowed(arn)   => Future.successful(Right(arn))
       case TrustAuthDenied(redirectUrl) => Future.successful(Left(Redirect(redirectUrl)))
@@ -46,7 +46,7 @@ class AuthenticationServiceImpl @Inject() (errorHandler: ErrorHandler, trustAuth
 
   override def authenticateForUtr[A](
     utr: String
-  )(implicit request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]] =
+  )(using request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]] =
     trustAuthConnector.authorisedUrlFor(utr).flatMap {
       case _: TrustAuthAllowed          => Future.successful(Right(request))
       case TrustAuthDenied(redirectUrl) => Future.successful(Left(Redirect(redirectUrl)))
@@ -58,10 +58,10 @@ class AuthenticationServiceImpl @Inject() (errorHandler: ErrorHandler, trustAuth
 }
 
 trait AuthenticationService {
-  def authenticateAgent[A]()(implicit request: Request[A], hc: HeaderCarrier): Future[Either[Result, String]]
+  def authenticateAgent[A]()(using request: Request[A], hc: HeaderCarrier): Future[Either[Result, String]]
 
   def authenticateForUtr[A](
     utr: String
-  )(implicit request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]]
+  )(using request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]]
 
 }

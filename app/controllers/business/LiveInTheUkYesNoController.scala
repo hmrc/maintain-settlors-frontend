@@ -17,7 +17,7 @@
 package controllers.business
 
 import config.annotations.BusinessSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.business.NameRequiredAction
 import forms.YesNoFormProvider
 import models.Mode
@@ -41,7 +41,7 @@ class LiveInTheUkYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: LiveInTheUkYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("businessSettlor.liveInTheUkYesNo")

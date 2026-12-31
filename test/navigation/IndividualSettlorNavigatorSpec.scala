@@ -17,12 +17,12 @@
 package navigation
 
 import base.SpecBase
-import controllers.individual.living.add.{routes => addRts}
-import controllers.individual.living.amend.{routes => amendRts}
-import controllers.individual.living.{routes => rts}
-import models._
+import controllers.individual.living.add.routes as addRts
+import controllers.individual.living.amend.routes as amendRts
+import controllers.individual.living.routes as rts
+import models.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.individual.living._
+import pages.individual.living.*
 
 import java.time.LocalDate
 

@@ -29,9 +29,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class DataRetrievalActionImpl @Inject() (
   activeSessionRepository: ActiveSessionRepository,
-  val playbackRepository: PlaybackRepository
-)(implicit val executionContext: ExecutionContext)
-    extends DataRetrievalAction {
+  val playbackRepository: PlaybackRepository,
+  override protected val executionContext: ExecutionContext
+) extends DataRetrievalAction {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] = {
 
@@ -42,19 +42,23 @@ class DataRetrievalActionImpl @Inject() (
         request.user
       )
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
-    activeSessionRepository.get(request.user.internalId) flatMap {
-      case Some(session) =>
-        playbackRepository.get(request.user.internalId, session.utr, Session.id(hc)) map {
-          case None              =>
-            createdOptionalDataRequest(request, None)
-          case Some(userAnswers) =>
-            createdOptionalDataRequest(request, Some(userAnswers))
-        }
-      case None          =>
-        Future.successful(createdOptionalDataRequest(request, None))
-    }
+    activeSessionRepository
+      .get(request.user.internalId)
+      .flatMap {
+        case Some(session) =>
+          playbackRepository
+            .get(request.user.internalId, session.utr, Session.id(hc))
+            .map {
+              case None              =>
+                createdOptionalDataRequest(request, None)
+              case Some(userAnswers) =>
+                createdOptionalDataRequest(request, Some(userAnswers))
+            }(using executionContext)
+        case None          =>
+          Future.successful(createdOptionalDataRequest(request, None))
+      }(using executionContext)
   }
 
 }

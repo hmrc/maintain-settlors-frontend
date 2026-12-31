@@ -27,20 +27,28 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class ErrorHandler @Inject() (
-  val messagesApi: MessagesApi,
+  override val messagesApi: MessagesApi,
   view: ErrorTemplate,
-  notFoundView: PageNotFoundView
-)(implicit val ec: ExecutionContext)
-    extends FrontendErrorHandler with I18nSupport {
+  notFoundView: PageNotFoundView,
+  executionContext: ExecutionContext
+) extends FrontendErrorHandler with I18nSupport {
 
-  override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(implicit
+  override protected val ec: ExecutionContext = executionContext
+
+  override def standardErrorTemplate(
+    pageTitle: String,
+    heading: String,
+    message: String
+  )(using request: RequestHeader): Future[Html] =
+    Future.successful {
+      view(pageTitle, heading, message)
+    }
+
+  override def notFoundTemplate(using
     request: RequestHeader
-  ): Future[Html] = Future.successful {
-    view(pageTitle, heading, message)
-  }
-
-  override def notFoundTemplate(implicit request: RequestHeader): Future[Html] = Future.successful {
-    notFoundView()
-  }
+  ): Future[Html] =
+    Future.successful {
+      notFoundView()
+    }
 
 }

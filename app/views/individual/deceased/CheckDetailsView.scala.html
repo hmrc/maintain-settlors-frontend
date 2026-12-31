@@ -15,7 +15,7 @@
  *@
 
 @import viewmodels.AnswerSection
-@import controllers.individual.deceased.routes._
+@import controllers.individual.deceased.routes.*
 @import utils.SectionFormatter.formatSections
 @import viewmodels.AnswerSection
 @import views.html.components.{Heading, SubmitButton, CheckDetailsList}
@@ -32,7 +32,7 @@
     name: String,
     is01MatchStatus: Boolean,
     isDateOfDeathRecorded: Boolean
-)(implicit request: RequestHeader, messages: Messages)
+)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("deceasedSettlor.checkDetails.title"),

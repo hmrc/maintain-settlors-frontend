@@ -19,8 +19,8 @@ package utils.mappers
 import models.settlors.BusinessSettlor
 import models.{CompanyType, NonUkAddress, UkAddress}
 import pages.QuestionPage
-import pages.business._
-import play.api.libs.functional.syntax._
+import pages.business.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate
@@ -36,7 +36,7 @@ class BusinessSettlorMapper extends SettlorMapper[BusinessSettlor] {
       readAddress and
       StartDatePage.path.read[LocalDate] and
       Reads(_ => JsSuccess(true))
-  )(BusinessSettlor.apply _)
+  )(BusinessSettlor.apply)
 
   override def ukAddressYesNoPage: QuestionPage[Boolean]    = LiveInTheUkYesNoPage
   override def ukAddressPage: QuestionPage[UkAddress]       = UkAddressPage

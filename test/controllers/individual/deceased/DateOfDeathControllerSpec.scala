@@ -29,7 +29,7 @@ import pages.individual.deceased.{DateOfBirthPage, DateOfDeathPage, NamePage}
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.individual.deceased.DateOfDeathView
 
 import java.time.{LocalDate, ZoneOffset}
@@ -71,7 +71,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
 
     "return OK and the correct view for a GET" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(
@@ -96,7 +96,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name.displayName)(getRequest, messages).toString
+        view(form, name.displayName)(using getRequest, messages).toString
 
       application.stop()
     }
@@ -111,7 +111,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
         .success
         .value
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(
@@ -136,16 +136,16 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), name.displayName)(getRequest, messages).toString
+        view(form.fill(validAnswer), name.displayName)(using getRequest, messages).toString
 
       application.stop()
     }
 
     "redirect to the next page when valid data is submitted" in {
 
-      when(playbackRepository.set(any())) thenReturn Future.successful(true)
+      when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(
@@ -176,7 +176,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
 
     "return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(
@@ -207,7 +207,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName)(request, messages).toString
+        view(boundForm, name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -226,7 +226,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
       val form =
         formProvider.withConfig("deceasedSettlor.dateOfDeath", trustStartDate, (dateOfBirth, "beforeDateOfBirth"))
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(
@@ -267,7 +267,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName)(request, messages).toString
+        view(boundForm, name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -286,7 +286,7 @@ class DateOfDeathControllerSpec extends SpecBase with MockitoSugar {
 
     "redirect to Session Expired for a POST if no existing data is found" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(
             TrustDetails(

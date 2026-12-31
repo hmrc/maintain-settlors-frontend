@@ -17,7 +17,7 @@
 package controllers.individual.living
 
 import config.annotations.LivingSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import forms.NonUkAddressFormProvider
 import models.{Mode, NonUkAddress}
@@ -44,7 +44,7 @@ class NonUkAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NonUkAddressView,
   val countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[NonUkAddress] = formProvider()

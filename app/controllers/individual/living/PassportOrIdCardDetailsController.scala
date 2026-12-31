@@ -16,7 +16,7 @@
 
 package controllers.individual.living
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import models.Mode
 import pages.individual.living.IndexPage
@@ -33,7 +33,7 @@ class PassportOrIdCardDetailsController @Inject() (
   val controllerComponents: MessagesControllerComponents
 ) extends FrontendBaseController with I18nSupport {
 
-  private def route()(implicit request: SettlorNameRequest[AnyContent]) =
+  private def route()(using request: SettlorNameRequest[AnyContent]) =
     request.userAnswers.get(IndexPage) match {
       case Some(index) =>
         Redirect(amend.routes.CheckDetailsController.renderFromUserAnswers(index))

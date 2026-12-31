@@ -29,7 +29,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.individual.living.NonUkAddressView
@@ -69,7 +69,7 @@ class NonUkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions, name.displayName, NormalMode)(getRequest, messages).toString
+        view(form, countryOptions, name.displayName, NormalMode)(using getRequest, messages).toString
 
       application.stop()
     }
@@ -93,14 +93,14 @@ class NonUkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validData), countryOptions, name.displayName, NormalMode)(getRequest, messages).toString
+        view(form.fill(validData), countryOptions, name.displayName, NormalMode)(using getRequest, messages).toString
 
       application.stop()
     }
 
     "redirect to the next page when valid data is submitted" in {
 
-      when(playbackRepository.set(any())) thenReturn Future.successful(true)
+      when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -139,7 +139,7 @@ class NonUkAddressControllerSpec extends SpecBase with MockitoSugar {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions, name.displayName, NormalMode)(request, messages).toString
+        view(boundForm, countryOptions, name.displayName, NormalMode)(using request, messages).toString
 
       application.stop()
     }

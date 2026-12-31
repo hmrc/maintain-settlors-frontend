@@ -22,18 +22,18 @@ import models.TaskStatus.InProgress
 import models.settlors.{DeceasedSettlor, IndividualSettlor, Settlors}
 import models.{Name, TaxableMigrationFlag, TrustDetails, TypeOfTrust, UserAnswers}
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
-import org.mockito.Mockito._
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
+import org.mockito.Mockito.*
 import org.scalatest.BeforeAndAfterEach
 import pages.AdditionalSettlorsYesNoPage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
-import uk.gov.hmrc.http.HttpResponse
+import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 
 import java.time.LocalDate
-import scala.concurrent.Future
+import scala.concurrent.{ExecutionContext, Future}
 
 class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
@@ -50,67 +50,87 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
   override def beforeEach(): Unit = {
     reset(mockTrustsStoreService)
 
-    when(mockTrustConnector.isTrust5mld(any())(any(), any()))
-      .thenReturn(Future.successful(isUnderlyingData5mld))
+    when(
+      mockTrustConnector.isTrust5mld(any())(using
+        any[HeaderCarrier](),
+        any[ExecutionContext]()
+      )
+    ).thenReturn(Future.successful(isUnderlyingData5mld))
 
-    when(mockTrustConnector.getIsDeceasedSettlorDateOfDeathRecorded(any())(any(), any()))
-      .thenReturn(Future.successful(true))
+    when(
+      mockTrustConnector.getIsDeceasedSettlorDateOfDeathRecorded(any())(using
+        any[HeaderCarrier](),
+        any[ExecutionContext]()
+      )
+    ).thenReturn(Future.successful(true))
 
-    when(mockTrustsStoreService.updateTaskStatus(any(), any())(any(), any()))
-      .thenReturn(Future.successful(HttpResponse(OK, "")))
+    when(
+      mockTrustsStoreService.updateTaskStatus(any(), any())(using
+        any[HeaderCarrier](),
+        any[ExecutionContext]()
+      )
+    ).thenReturn(Future.successful(HttpResponse(OK, "")))
   }
 
   "Index Controller" must {
 
     "redirect to task list when there are living settlors" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            TrustDetails(
-              startDate = LocalDate.parse(startDate),
-              typeOfTrust = typeOfTrust,
-              deedOfVariation = None,
-              trustTaxable = Some(isTaxable)
-            )
+      when(
+        mockTrustConnector.getTrustDetails(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          TrustDetails(
+            startDate = LocalDate.parse(startDate),
+            typeOfTrust = typeOfTrust,
+            deedOfVariation = None,
+            trustTaxable = Some(isTaxable)
           )
         )
+      )
 
-      when(mockTrustConnector.getSettlors(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            Settlors(
-              settlor = List(
-                IndividualSettlor(
-                  Name("Adam", None, "Test"),
-                  None,
-                  None,
-                  None,
-                  None,
-                  None,
-                  None,
-                  LocalDate.now,
-                  provisional = false
-                )
-              ),
-              settlorCompany = Nil,
-              deceased = Some(
-                DeceasedSettlor(
-                  None,
-                  Name("First", None, "Last"),
-                  None,
-                  None,
-                  None,
-                  None,
-                  None,
-                  None
-                )
+      when(
+        mockTrustConnector.getSettlors(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          Settlors(
+            settlor = List(
+              IndividualSettlor(
+                Name("Adam", None, "Test"),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                LocalDate.now,
+                provisional = false
+              )
+            ),
+            settlorCompany = Nil,
+            deceased = Some(
+              DeceasedSettlor(
+                None,
+                Name("First", None, "Last"),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None
               )
             )
           )
         )
+      )
 
-      when(mockTrustConnector.getTrustMigrationFlag(any())(any(), any()))
+      when(mockTrustConnector.getTrustMigrationFlag(any())(using any(), any()))
         .thenReturn(Future.successful(TaxableMigrationFlag(Some(migratingFromNonTaxableToTaxable))))
 
       val application = applicationBuilder(userAnswers = None)
@@ -138,48 +158,56 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
       uaCaptor.getValue.isUnderlyingData5mld             mustBe isUnderlyingData5mld
       uaCaptor.getValue.migratingFromNonTaxableToTaxable mustBe migratingFromNonTaxableToTaxable
 
-      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(any(), any())
+      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(using any(), any())
 
       application.stop()
     }
 
     "redirect to task list when there are no living settlors but user has previously answered yes to are there additional settlors to add to the trust" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            TrustDetails(
-              startDate = LocalDate.parse(startDate),
-              typeOfTrust = typeOfTrust,
-              deedOfVariation = None,
-              trustTaxable = Some(isTaxable)
-            )
+      when(
+        mockTrustConnector.getTrustDetails(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          TrustDetails(
+            startDate = LocalDate.parse(startDate),
+            typeOfTrust = typeOfTrust,
+            deedOfVariation = None,
+            trustTaxable = Some(isTaxable)
           )
         )
+      )
 
-      when(mockTrustConnector.getSettlors(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            Settlors(
-              settlor = Nil,
-              settlorCompany = Nil,
-              deceased = Some(
-                DeceasedSettlor(
-                  None,
-                  Name("First", None, "Last"),
-                  None,
-                  None,
-                  None,
-                  None,
-                  None,
-                  None
-                )
+      when(
+        mockTrustConnector.getSettlors(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          Settlors(
+            settlor = Nil,
+            settlorCompany = Nil,
+            deceased = Some(
+              DeceasedSettlor(
+                None,
+                Name("First", None, "Last"),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None
               )
             )
           )
         )
+      )
 
-      when(mockTrustConnector.getTrustMigrationFlag(any())(any(), any()))
+      when(mockTrustConnector.getTrustMigrationFlag(any())(using any(), any()))
         .thenReturn(Future.successful(TaxableMigrationFlag(None)))
 
       val application =
@@ -198,49 +226,61 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
       redirectLocation(result) mustBe Some(controllers.routes.AddASettlorController.onPageLoad().url)
 
-      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(any(), any())
+      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(using any(), any())
 
       application.stop()
     }
 
     "redirect to deceased settlor check answers when there are no living settlors" in {
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            TrustDetails(
-              startDate = LocalDate.parse(startDate),
-              typeOfTrust = typeOfTrust,
-              deedOfVariation = None,
-              trustTaxable = Some(isTaxable)
-            )
+      when(
+        mockTrustConnector.getTrustDetails(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          TrustDetails(
+            startDate = LocalDate.parse(startDate),
+            typeOfTrust = typeOfTrust,
+            deedOfVariation = None,
+            trustTaxable = Some(isTaxable)
           )
         )
+      )
 
-      when(mockTrustConnector.getSettlors(any())(any(), any()))
-        .thenReturn(
-          Future.successful(
-            Settlors(
-              settlor = Nil,
-              settlorCompany = Nil,
-              deceased = Some(
-                DeceasedSettlor(
-                  None,
-                  Name("First", None, "Last"),
-                  None,
-                  None,
-                  None,
-                  None,
-                  None,
-                  None
-                )
+      when(
+        mockTrustConnector.getSettlors(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(
+        Future.successful(
+          Settlors(
+            settlor = Nil,
+            settlorCompany = Nil,
+            deceased = Some(
+              DeceasedSettlor(
+                None,
+                Name("First", None, "Last"),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None
               )
             )
           )
         )
+      )
 
-      when(mockTrustConnector.getTrustMigrationFlag(any())(any(), any()))
-        .thenReturn(Future.successful(TaxableMigrationFlag(None)))
+      when(
+        mockTrustConnector.getTrustMigrationFlag(any())(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
+      ).thenReturn(Future.successful(TaxableMigrationFlag(None)))
 
       val application = applicationBuilder(userAnswers = None)
         .overrides(
@@ -259,7 +299,11 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
         controllers.individual.deceased.routes.CheckDetailsController.extractAndRender().url
       )
 
-      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(any(), any())
+      verify(mockTrustsStoreService)
+        .updateTaskStatus(eqTo(identifier), eqTo(InProgress))(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
 
       application.stop()
     }

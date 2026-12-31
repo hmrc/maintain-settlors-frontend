@@ -35,7 +35,7 @@ class MaxedOutSettlorsViewSpec extends OptionsViewBehaviours with TabularDataVie
   val max: Int = 25
 
   def applyView(migrating: Boolean): HtmlFormat.Appendable =
-    view.apply(None, rows, rows, max, migrating)(fakeRequest, messages)
+    view.apply(None, rows, rows, max, migrating)(using fakeRequest, messages)
 
   "MaxedOutSettlorsView" when {
 

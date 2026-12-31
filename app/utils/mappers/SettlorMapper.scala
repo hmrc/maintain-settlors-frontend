@@ -28,7 +28,7 @@ import scala.util.{Failure, Success, Try}
 abstract class SettlorMapper[T <: Settlor: ClassTag] {
 
   def apply(answers: UserAnswers): Try[T] =
-    answers.data.validate[T](reads) match {
+    answers.data.validate[T](using reads) match {
       case JsSuccess(value, _) =>
         Success(value)
       case JsError(errors)     =>
@@ -74,7 +74,7 @@ abstract class SettlorMapper[T <: Settlor: ClassTag] {
       countryOfResidencePage
     )
 
-  def readCountryOfResidenceOrNationality(
+  private def readCountryOfResidenceOrNationality(
     yesNoPage: QuestionPage[Boolean],
     ukYesNoPage: QuestionPage[Boolean],
     page: QuestionPage[String]

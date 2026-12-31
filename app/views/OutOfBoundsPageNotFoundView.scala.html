@@ -23,7 +23,7 @@ config: FrontendAppConfig,
 heading: Heading
 )
 
-@(msgKey:String)(implicit request: RequestHeader, messages: Messages)
+@(msgKey:String)(using request: RequestHeader, messages: Messages)
 
 @mainTemplate(
 title = messages("outOfBoundsPageNotFound.title"),

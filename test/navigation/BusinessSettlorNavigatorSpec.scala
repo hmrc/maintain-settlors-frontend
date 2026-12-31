@@ -20,7 +20,7 @@ import base.SpecBase
 import models.TypeOfTrust.{EmployeeRelated, HeritageTrust}
 import models.{CheckMode, NormalMode}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.business._
+import pages.business.*
 
 class BusinessSettlorNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

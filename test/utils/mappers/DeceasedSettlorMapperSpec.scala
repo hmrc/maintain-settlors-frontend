@@ -19,7 +19,7 @@ package utils.mappers
 import base.SpecBase
 import models.BpMatchStatus.FullyMatched
 import models.{Name, NationalInsuranceNumber, NonUkAddress, UkAddress}
-import pages.individual.deceased._
+import pages.individual.deceased.*
 
 import java.time.LocalDate
 

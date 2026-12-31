@@ -16,14 +16,14 @@
 
 package generators
 
+import models.*
 import models.DetailsType.DetailsType
-import models._
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.{Arbitrary, Gen}
 
 trait ModelGenerators {
 
-  implicit lazy val arbitraryName: Arbitrary[Name] =
+  given arbitraryName: Arbitrary[Name] =
     Arbitrary {
       for {
         firstName  <- arbitrary[String]
@@ -32,14 +32,14 @@ trait ModelGenerators {
       } yield Name(firstName, middleName, lastName)
     }
 
-  implicit lazy val arbitrarySettlorType: Gen[SettlorType] =
+  given arbitrarySettlorType: Gen[SettlorType] =
     Gen.oneOf[SettlorType](SettlorType.values)
 
-  implicit lazy val arbitraryYesNoDontKnowType: Arbitrary[YesNoDontKnow] = Arbitrary {
+  given arbitraryYesNoDontKnowType: Arbitrary[YesNoDontKnow] = Arbitrary {
     Gen.oneOf[YesNoDontKnow](YesNoDontKnow.values)
   }
 
-  implicit lazy val arbitraryDetailsType: Arbitrary[DetailsType] = Arbitrary {
+  given arbitraryDetailsType: Arbitrary[DetailsType] = Arbitrary {
     Gen.oneOf(DetailsType.values.toSeq)
   }
 

@@ -17,6 +17,7 @@
 package test.repositories
 
 import models.UserAnswers
+import org.mongodb.scala.SingleObservableFuture
 import org.mongodb.scala.bson.BsonDocument
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.must.Matchers

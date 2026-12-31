@@ -17,7 +17,7 @@
 package controllers.individual.living
 
 import config.annotations.LivingSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import forms.NationalInsuranceNumberFormProvider
 import models.Mode
@@ -44,13 +44,13 @@ class NationalInsuranceNumberController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NationalInsuranceNumberView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form(ninos: List[String]): Form[String] =
     formProvider.apply("livingSettlor.nationalInsuranceNumber", ninos)
 
-  private def index(implicit request: SettlorNameRequest[AnyContent]): Option[Int] = request.userAnswers.get(IndexPage)
+  private def index(using request: SettlorNameRequest[AnyContent]): Option[Int] = request.userAnswers.get(IndexPage)
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
     standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
