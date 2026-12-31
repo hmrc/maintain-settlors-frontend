@@ -16,7 +16,7 @@
 
 package controllers
 
-import controllers.actions._
+import controllers.actions.*
 import forms.AddSettlorTypeFormProvider
 import models.SettlorType
 import navigation.SettlorNavigator
@@ -39,7 +39,7 @@ class AddNowController @Inject() (
   formProvider: AddSettlorTypeFormProvider,
   repository: PlaybackRepository,
   navigator: SettlorNavigator
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[SettlorType] = formProvider()

@@ -39,7 +39,7 @@ class NameController @Inject() (
   playbackRepository: PlaybackRepository,
   view: NameView,
   @DeceasedSettlor navigator: Navigator
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[Name] = formProvider.withPrefix("deceasedSettlor.name")
@@ -57,7 +57,7 @@ class NameController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(request.userAnswers.set(NamePage, value))

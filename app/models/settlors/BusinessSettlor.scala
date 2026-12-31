@@ -18,8 +18,8 @@ package models.settlors
 
 import models.TypeOfTrust.EmployeeRelated
 import models.{Address, CompanyType, TypeOfTrust}
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -50,7 +50,7 @@ final case class BusinessSettlor(
 
 object BusinessSettlor extends SettlorReads {
 
-  implicit val reads: Reads[BusinessSettlor] = ((__ \ Symbol("name")).read[String] and
+  given reads: Reads[BusinessSettlor] = ((__ \ Symbol("name")).read[String] and
     (__ \ Symbol("companyType")).readNullable[CompanyType] and
     (__ \ Symbol("companyTime")).readNullable[Boolean] and
     __.lazyRead(readNullableAtSubPath[String](__ \ Symbol("identification") \ Symbol("utr"))) and
@@ -62,7 +62,7 @@ object BusinessSettlor extends SettlorReads {
       BusinessSettlor(name, companyType, companyTime, identifier, countryOfResidence, address, entityStart, provisional)
   }
 
-  implicit val writes: Writes[BusinessSettlor] = (
+  given writes: Writes[BusinessSettlor] = (
     (__ \ Symbol("name")).write[String] and
       (__ \ Symbol("companyType")).writeNullable[CompanyType] and
       (__ \ Symbol("companyTime")).writeNullable[Boolean] and
@@ -71,6 +71,17 @@ object BusinessSettlor extends SettlorReads {
       (__ \ Symbol("identification") \ Symbol("address")).writeNullable[Address] and
       (__ \ "entityStart").write[LocalDate] and
       (__ \ "provisional").write[Boolean]
-  ).apply(unlift(BusinessSettlor.unapply))
+  ).apply(businessSettlor =>
+    (
+      businessSettlor.name,
+      businessSettlor.companyType,
+      businessSettlor.companyTime,
+      businessSettlor.utr,
+      businessSettlor.countryOfResidence,
+      businessSettlor.address,
+      businessSettlor.entityStart,
+      businessSettlor.provisional
+    )
+  )
 
 }

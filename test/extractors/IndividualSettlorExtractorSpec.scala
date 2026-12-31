@@ -25,7 +25,7 @@ import models.{
 }
 import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.individual.living._
+import pages.individual.living.*
 
 import java.time.LocalDate
 

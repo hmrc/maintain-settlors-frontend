@@ -40,7 +40,7 @@ class StartDateController @Inject() (
   formProvider: DateAddedToTrustFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: StartDateView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val prefix: String = "livingSettlor.startDate"

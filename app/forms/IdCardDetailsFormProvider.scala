@@ -68,7 +68,9 @@ class IdCardDetailsFormProvider @Inject() (appConfig: FrontendAppConfig) extends
           )
         )
       )
-    )(IdCard.apply)(IdCard.unapply)
+    )(IdCard.apply) { idCard =>
+      Some((idCard.countryOfIssue, idCard.number, idCard.expirationDate))
+    }
   )
 
 }

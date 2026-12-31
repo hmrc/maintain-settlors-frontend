@@ -17,8 +17,8 @@
 package models.settlors
 
 import models.{Address, IndividualIdentification, Name, TypeOfTrust, YesNoDontKnow}
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -43,7 +43,7 @@ final case class IndividualSettlor(
 
 object IndividualSettlor extends SettlorReads {
 
-  implicit val reads: Reads[IndividualSettlor] = ((__ \ Symbol("name")).read[Name] and
+  given reads: Reads[IndividualSettlor] = ((__ \ Symbol("name")).read[Name] and
     (__ \ Symbol("dateOfBirth")).readNullable[LocalDate] and
     (__ \ Symbol("nationality")).readNullable[String] and
     (__ \ Symbol("countryOfResidence")).readNullable[String] and
@@ -76,20 +76,32 @@ object IndividualSettlor extends SettlorReads {
       )
   }
 
-  implicit val writes: Writes[IndividualSettlor] = (
+  given writes: Writes[IndividualSettlor] = (
     (__ \ Symbol("name")).write[Name] and
       (__ \ Symbol("dateOfBirth")).writeNullable[LocalDate] and
       (__ \ Symbol("nationality")).writeNullable[String] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String] and
       (__ \ Symbol("identification")).writeNullable[IndividualIdentification] and
       (__ \ Symbol("identification") \ Symbol("address")).writeNullable[Address] and
-      (__ \ Symbol("legallyIncapable")).writeNullable[YesNoDontKnow](writeMentalCapacity) and
+      (__ \ Symbol("legallyIncapable")).writeNullable[YesNoDontKnow](using writeMentalCapacity) and
       (__ \ "entityStart").write[LocalDate] and
       (__ \ "provisional").write[Boolean]
-  ).apply(unlift(IndividualSettlor.unapply))
+  ).apply { (settlor: IndividualSettlor) =>
+    (
+      settlor.name,
+      settlor.dateOfBirth,
+      settlor.countryOfNationality,
+      settlor.countryOfResidence,
+      settlor.identification,
+      settlor.address,
+      settlor.mentalCapacityYesNo,
+      settlor.entityStart,
+      settlor.provisional
+    )
+  }
 
   def readMentalCapacity: Reads[Option[YesNoDontKnow]] =
-    (__ \ Symbol("legallyIncapable")).readNullable[Boolean].flatMap[Option[YesNoDontKnow]] { x: Option[Boolean] =>
+    (__ \ Symbol("legallyIncapable")).readNullable[Boolean].flatMap[Option[YesNoDontKnow]] { (x: Option[Boolean]) =>
       Reads(_ => JsSuccess(YesNoDontKnow.fromBoolean(x)))
     }
 

@@ -35,7 +35,7 @@ class CheckDetailsViewSpec extends ViewBehaviours {
         "Name",
         is01MatchStatus = true,
         isDateOfDeathRecorded = true
-      )(fakeRequest, messages)
+      )(using fakeRequest, messages)
 
     behave like normalPage(applyView(), messageKeyPrefix)
 

@@ -42,7 +42,7 @@ class DateOfBirthController @Inject() (
   formProvider: DateOfBirthFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: DateOfBirthView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form(maxDate: (LocalDate, String)): Form[LocalDate] =
@@ -70,7 +70,7 @@ class DateOfBirthController @Inject() (
       )
   }
 
-  private def maxDate(implicit request: SettlorNameRequest[AnyContent]): (LocalDate, String) =
+  private def maxDate(using request: SettlorNameRequest[AnyContent]): (LocalDate, String) =
     request.userAnswers.get(DateOfDeathPage) match {
       case Some(dateOfDeath) =>
         (dateOfDeath, "afterDateOfDeath")

@@ -14,9 +14,9 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
-@import uk.gov.hmrc.govukfrontend.views.html.components.{toClasses => ToClasses}
-@import uk.gov.hmrc.govukfrontend.views.html.components.{toAttributes => ToAttributes}
+@import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
+@import uk.gov.hmrc.govukfrontend.views.html.components.{toClasses as ToClasses}
+@import uk.gov.hmrc.govukfrontend.views.html.components.{toAttributes as ToAttributes}
 
 
 @this(
@@ -25,7 +25,7 @@
 
 @(params: SummaryList)
 
-@import params._
+@import params.*
 
 <dl class="@ToClasses("govuk-summary-list", classes)"@ToAttributes(attributes)>
     @for(row <- rows) {

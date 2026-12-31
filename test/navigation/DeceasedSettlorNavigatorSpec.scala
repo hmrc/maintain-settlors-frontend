@@ -20,7 +20,7 @@ import base.SpecBase
 import models.BpMatchStatus.{FailedToMatch, FullyMatched}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.AdditionalSettlorsYesNoPage
-import pages.individual.deceased._
+import pages.individual.deceased.*
 
 class DeceasedSettlorNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

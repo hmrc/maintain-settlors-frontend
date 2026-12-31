@@ -18,7 +18,7 @@ package pages.individal.deceased
 
 import models.UkAddress
 import pages.behaviours.PageBehaviours
-import pages.individual.deceased._
+import pages.individual.deceased.*
 
 class NationalInsuranceYesNoPageSpec extends PageBehaviours {
 

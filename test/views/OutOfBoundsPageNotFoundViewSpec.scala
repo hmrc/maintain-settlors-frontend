@@ -28,7 +28,7 @@ class OutOfBoundsPageNotFoundViewSpec extends ViewBehaviours {
     val key  = "settlor"
     val view = viewFor[OutOfBoundsPageNotFoundView](Some(emptyUserAnswers))
 
-    val applyView: HtmlFormat.Appendable = view.apply(key)(fakeRequest, messages)
+    val applyView: HtmlFormat.Appendable = view.apply(key)(using fakeRequest, messages)
 
     behave like normalPage(applyView, messageKeyPrefix, "p1", "p2")
 

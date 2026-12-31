@@ -33,8 +33,8 @@ class RemoveBusinessSettlorViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[RemoveBusinessSettlorView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, index, name)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, index, name)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 

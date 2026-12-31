@@ -19,8 +19,8 @@ package utils.mappers
 import models.settlors.DeceasedSettlor
 import models.{BpMatchStatus, IndividualIdentification, Name, NationalInsuranceNumber, NonUkAddress, UkAddress}
 import pages.QuestionPage
-import pages.individual.deceased._
-import play.api.libs.functional.syntax._
+import pages.individual.deceased.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate
@@ -36,7 +36,7 @@ class DeceasedSettlorMapper extends SettlorMapper[DeceasedSettlor] {
       CountryOfResidencePage.path.readNullable[String] and
       readIdentification and
       readAddress
-  )(DeceasedSettlor.apply _)
+  )(DeceasedSettlor.apply)
 
   private def readIdentification: Reads[Option[IndividualIdentification]] =
     NationalInsuranceNumberYesNoPage.path.readNullable[Boolean].flatMap[Option[IndividualIdentification]] {

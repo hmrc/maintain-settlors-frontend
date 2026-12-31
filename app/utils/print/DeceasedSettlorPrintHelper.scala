@@ -20,13 +20,13 @@ import com.google.inject.Inject
 import models.BpMatchStatus.FullyMatched
 import models.UserAnswers
 import pages.AdditionalSettlorsYesNoPage
-import pages.individual.deceased._
+import pages.individual.deceased.*
 import play.api.i18n.Messages
 import viewmodels.{AnswerRow, AnswerSection}
 
 class DeceasedSettlorPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def apply(userAnswers: UserAnswers, settlorName: String, hasAdditionalSettlors: Boolean)(implicit
+  def apply(userAnswers: UserAnswers, settlorName: String, hasAdditionalSettlors: Boolean)(using
     messages: Messages
   ): AnswerSection = {
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import viewmodels.RadioOption
 @import models.SettlorType
 @import views.html.components.{ErrorSummary, InputRadio, SubmitButton}
@@ -27,14 +27,14 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("addNow.title")}",
     showBackLink = true
 ) {
 
-    @formHelper(action = AddNowController.onSubmit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = _root_.controllers.routes.AddNowController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors, SettlorType.options)
 

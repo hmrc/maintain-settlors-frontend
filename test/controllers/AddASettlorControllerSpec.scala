@@ -24,13 +24,14 @@ import models.TaskStatus.Completed
 import models.settlors.{BusinessSettlor, DeceasedSettlor, IndividualSettlor, Settlors}
 import models.{AddASettlor, Name, RemoveSettlor, UserAnswers}
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 import org.scalatest.concurrent.ScalaFutures
+import play.api.i18n.Messages
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 import utils.AddASettlorViewHelper
@@ -48,7 +49,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
   val mockStoreConnector: TrustStoreConnector = mock[TrustStoreConnector]
   val mockViewHelper: AddASettlorViewHelper   = mock[AddASettlorViewHelper]
-  when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, Nil))
+  when(mockViewHelper.rows(any(), any(), any())(using any[Messages]())).thenReturn(AddToRows(Nil, Nil))
 
   val addTrusteeForm = new AddASettlorFormProvider()()
 
@@ -100,34 +101,34 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
   class FakeService(data: Settlors) extends TrustService {
 
-    override def getSettlors(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] =
+    override def getSettlors(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] =
       Future.successful(data)
 
-    override def getIndividualSettlor(utr: String, index: Int)(implicit
+    override def getIndividualSettlor(utr: String, index: Int)(using
       hc: HeaderCarrier,
       ex: ExecutionContext
     ): Future[IndividualSettlor] = ???
 
-    override def getBusinessSettlor(utr: String, index: Int)(implicit
+    override def getBusinessSettlor(utr: String, index: Int)(using
       hc: HeaderCarrier,
       ex: ExecutionContext
     ): Future[BusinessSettlor] = ???
 
-    override def removeSettlor(utr: String, settlor: RemoveSettlor)(implicit
+    override def removeSettlor(utr: String, settlor: RemoveSettlor)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[HttpResponse] = ???
 
     override def getDeceasedSettlor(
       utr: String
-    )(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]] = ???
+    )(using hc: HeaderCarrier, ex: ExecutionContext): Future[Option[DeceasedSettlor]] = ???
 
-    override def getBusinessUtrs(identifier: String, index: Option[Int])(implicit
+    override def getBusinessUtrs(identifier: String, index: Option[Int])(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] = ???
 
-    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] = ???
@@ -140,7 +141,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
     when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
-    when(mockStoreConnector.updateTaskStatus(any(), any())(any(), any()))
+    when(mockStoreConnector.updateTaskStatus(any(), any())(using any[HeaderCarrier](), any[ExecutionContext]()))
       .thenReturn(Future.successful(HttpResponse.apply(OK, "")))
   }
 
@@ -216,7 +217,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
               "The trust has 3 settlors",
               Nil,
               migrating
-            )(request, messages).toString
+            )(using request, messages).toString
 
           application.stop()
         }
@@ -328,7 +329,10 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
         redirectLocation(result).value mustEqual "http://localhost:9788/maintain-a-trust/overview"
 
-        verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+        verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using
+          any[HeaderCarrier](),
+          any[ExecutionContext]()
+        )
 
         application.stop()
       }
@@ -366,7 +370,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
               "The trust has 3 settlors",
               Nil,
               migrating
-            )(request, messages).toString
+            )(using request, messages).toString
 
           application.stop()
         }
@@ -396,7 +400,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val fakeService = new FakeService(settlors)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -425,7 +430,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 MAX,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 25.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -451,7 +456,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val fakeService = new FakeService(settlors)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -480,7 +486,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 MAX,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 25.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -506,7 +512,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val fakeService = new FakeService(settlors)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -535,7 +542,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 MAX,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 25.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -563,7 +570,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val completedRows = List.fill(MAX + 1)(fakeAddRow)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -592,7 +600,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 MAX + 1,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 26.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -628,7 +636,10 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
           redirectLocation(result).value mustEqual "http://localhost:9788/maintain-a-trust/overview"
 
-          verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+          verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using
+            any[HeaderCarrier](),
+            any[ExecutionContext]()
+          )
 
           application.stop()
         }
@@ -649,7 +660,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val completedRows = List.fill(MAX * 2)(fakeAddRow)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -678,7 +690,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 MAX * 2,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 50.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -706,7 +718,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val completedRows = List.fill(MAX * 2)(fakeAddRow)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -737,7 +750,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 "The trust has 25 settlors",
                 List("whatTypeOfSettlor.individual"),
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot add another individual as you have entered a maximum of 25.")
             content must include(
@@ -767,7 +780,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val completedRows = List.fill(MAX * 2)(fakeAddRow)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -798,7 +812,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 "The trust has 25 settlors",
                 List("whatTypeOfSettlor.business"),
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot add another business as you have entered a maximum of 25.")
             content must include(
@@ -828,7 +842,8 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
             val completedRows = List.fill((MAX * 2) + 1)(fakeAddRow)
 
-            when(mockViewHelper.rows(any(), any(), any())(any())).thenReturn(AddToRows(Nil, completedRows))
+            when(mockViewHelper.rows(any(), any(), any())(using any[Messages]()))
+              .thenReturn(AddToRows(Nil, completedRows))
 
             val application = applicationBuilder(userAnswers =
               Some(emptyUserAnswers.copy(migratingFromNonTaxableToTaxable = migrating))
@@ -857,7 +872,7 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
                 completedRows,
                 (MAX * 2) + 1,
                 migrating
-              )(request, messages).toString
+              )(using request, messages).toString
 
             content must include("You cannot enter another settlor as you have entered a maximum of 51.")
             content must include("If you have further settlors to add, write to HMRC with their details.")
@@ -893,7 +908,10 @@ class AddASettlorControllerSpec extends SpecBase with ScalaFutures with BeforeAn
 
           redirectLocation(result).value mustEqual "http://localhost:9788/maintain-a-trust/overview"
 
-          verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+          verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using
+            any[HeaderCarrier](),
+            any[ExecutionContext]()
+          )
 
           application.stop()
         }

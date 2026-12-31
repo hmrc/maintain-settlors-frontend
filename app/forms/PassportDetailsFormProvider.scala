@@ -68,7 +68,9 @@ class PassportDetailsFormProvider @Inject() (appConfig: FrontendAppConfig) exten
           )
         )
       )
-    )(Passport.apply)(Passport.unapply)
+    )(Passport.apply) { passport =>
+      Some((passport.countryOfIssue, passport.number, passport.expirationDate))
+    }
   )
 
 }

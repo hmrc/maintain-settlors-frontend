@@ -18,14 +18,14 @@ package controllers.business.amend
 
 import config.FrontendAppConfig
 import connectors.TrustConnector
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.business.NameRequiredAction
 import extractors.BusinessSettlorExtractor
 import handlers.ErrorHandler
 import models.{CheckMode, UserAnswers}
 import play.api.Logging
 import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import services.TrustService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
@@ -51,12 +51,10 @@ class CheckDetailsController @Inject() (
   nameAction: NameRequiredAction,
   extractor: BusinessSettlorExtractor,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def render(userAnswers: UserAnswers, index: Int, name: String)(implicit
-    request: Request[AnyContent]
-  ): Result = {
+  private def render(userAnswers: UserAnswers, index: Int, name: String)(using request: Request[AnyContent]): Result = {
     val section: AnswerSection = printHelper(userAnswers, adding = false, name)
     Ok(view(section, index))
   }

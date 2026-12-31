@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.business.routes._
+@import controllers.business.routes.*
 @import models.CompanyType
 @import views.html.components.{BulletList, ErrorSummary, Heading, InputRadio, SubmitButton}
 
@@ -28,7 +28,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], name: String, mode: Mode)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], name: String, mode: Mode)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("businessSettlor.companyType.title")}",

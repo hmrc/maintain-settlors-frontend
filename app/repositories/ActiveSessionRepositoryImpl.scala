@@ -21,7 +21,7 @@ import com.mongodb.client.model.ReturnDocument
 import config.FrontendAppConfig
 import models.UtrSession
 import org.mongodb.scala.bson.conversions.Bson
-import org.mongodb.scala.model._
+import org.mongodb.scala.model.*
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 
@@ -34,7 +34,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class ActiveSessionRepositoryImpl @Inject() (
   mongo: MongoComponent,
   config: FrontendAppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends PlayMongoRepository[UtrSession](
       mongoComponent = mongo,
       collectionName = "session",

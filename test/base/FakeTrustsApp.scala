@@ -35,9 +35,9 @@ trait FakeTrustsApp extends GuiceOneAppPerSuite {
 
   def fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest("", "")
 
-  implicit def executionContext: ExecutionContext = injector.instanceOf[ExecutionContext]
+  given executionContext: ExecutionContext = injector.instanceOf[ExecutionContext]
 
   def messagesApi: MessagesApi = injector.instanceOf[MessagesApi]
 
-  implicit def messages: Messages = messagesApi.preferred(fakeRequest)
+  given messages: Messages = messagesApi.preferred(fakeRequest)
 }

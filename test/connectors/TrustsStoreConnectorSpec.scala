@@ -17,7 +17,7 @@
 package connectors
 
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import models.TaskStatus.Completed
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import uk.gov.hmrc.http.HeaderCarrier
@@ -25,7 +25,7 @@ import utils.WireMockHelper
 
 class TrustsStoreConnectorSpec extends SpecBase with ScalaFutures with IntegrationPatience with WireMockHelper {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   "trusts store connector" when {
 
@@ -39,7 +39,7 @@ class TrustsStoreConnectorSpec extends SpecBase with ScalaFutures with Integrati
             Seq(
               "microservice.services.trusts-store.port" -> server.port(),
               "auditing.enabled"                        -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -65,7 +65,7 @@ class TrustsStoreConnectorSpec extends SpecBase with ScalaFutures with Integrati
             Seq(
               "microservice.services.trusts-store.port" -> server.port(),
               "auditing.enabled"                        -> false
-            ): _*
+            )*
           )
           .build()
 

@@ -24,5 +24,5 @@ case class TaxableMigrationFlag(value: Option[Boolean]) {
 }
 
 object TaxableMigrationFlag {
-  implicit val format: Format[TaxableMigrationFlag] = Json.format[TaxableMigrationFlag]
+  given format: Format[TaxableMigrationFlag] = Json.format[TaxableMigrationFlag]
 }

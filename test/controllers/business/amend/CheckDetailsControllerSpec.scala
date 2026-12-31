@@ -28,7 +28,7 @@ import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.mockito.MockitoSugar
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 import uk.gov.hmrc.http.HttpResponse
@@ -79,14 +79,14 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
 
     when(mockExtractor.apply(any(), any(), any(), any())).thenReturn(Success(emptyUserAnswers))
 
-    when(mockPrintHelper.apply(any(), any(), any())(any())).thenReturn(fakeAnswerSection)
+    when(mockPrintHelper.apply(any(), any(), any())(using any())).thenReturn(fakeAnswerSection)
 
     when(mockMapper.apply(any())).thenReturn(Success(businessSettlor))
 
-    when(mockService.getBusinessSettlor(any(), any())(any(), any()))
+    when(mockService.getBusinessSettlor(any(), any())(using any(), any()))
       .thenReturn(Future.successful(businessSettlor))
 
-    when(mockTrustConnector.amendBusinessSettlor(any(), any(), any())(any(), any()))
+    when(mockTrustConnector.amendBusinessSettlor(any(), any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse(OK, "")))
   }
 
@@ -111,7 +111,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(fakeAnswerSection, index)(request, messages).toString
+        view(fakeAnswerSection, index)(using request, messages).toString
     }
 
     "return OK and the correct view for a GET (saved) for a given index" in {
@@ -131,7 +131,7 @@ class CheckDetailsControllerSpec extends SpecBase with MockitoSugar with ScalaFu
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(fakeAnswerSection, index)(request, messages).toString
+        view(fakeAnswerSection, index)(using request, messages).toString
     }
 
     "return OK and redirect for a GET (update) for a given index" in {

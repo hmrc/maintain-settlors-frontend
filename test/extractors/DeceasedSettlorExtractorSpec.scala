@@ -22,7 +22,7 @@ import models.settlors.DeceasedSettlor
 import models.{Name, NationalInsuranceNumber, UkAddress}
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.AdditionalSettlorsYesNoPage
-import pages.individual.deceased._
+import pages.individual.deceased.*
 
 import java.time.LocalDate
 

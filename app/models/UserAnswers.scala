@@ -18,8 +18,8 @@ package models
 
 import pages.AddNowPage
 import play.api.Logger
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 import queries.{Gettable, Settable}
 
 import java.time.{LocalDate, LocalDateTime}
@@ -49,21 +49,21 @@ final case class UserAnswers(
       .flatMap(_.deleteAtPath(pages.business.basePath))
       .flatMap(_.remove(AddNowPage))
 
-  def get[A](page: Gettable[A])(implicit rds: Reads[A]): Option[A] =
+  def get[A](page: Gettable[A])(using rds: Reads[A]): Option[A] =
     Reads.at(page.path).reads(data) match {
       case JsSuccess(value, _) => Some(value)
       case JsError(_)          => None
     }
 
-  def set[A](page: Settable[A], value: Option[A])(implicit writes: Writes[A]): Try[UserAnswers] =
+  def set[A](page: Settable[A], value: Option[A])(using writes: Writes[A]): Try[UserAnswers] =
     value match {
       case Some(v) => setValue(page, v)
       case None    => page.cleanup(value, this)
     }
 
-  def set[A](page: Settable[A], value: A)(implicit writes: Writes[A]): Try[UserAnswers] = setValue(page, value)
+  def set[A](page: Settable[A], value: A)(using writes: Writes[A]): Try[UserAnswers] = setValue(page, value)
 
-  private def setValue[A](page: Settable[A], value: A)(implicit writes: Writes[A]): Try[UserAnswers] = {
+  private def setValue[A](page: Settable[A], value: A)(using writes: Writes[A]): Try[UserAnswers] = {
     val updatedData = data.setObject(page.path, Json.toJson(value)) match {
       case JsSuccess(jsValue, _) =>
         Success(jsValue)
@@ -107,7 +107,7 @@ final case class UserAnswers(
 
 object UserAnswers {
 
-  implicit lazy val reads: Reads[UserAnswers] = (
+  given reads: Reads[UserAnswers] = (
     (__ \ "internalId").read[String] and
       ((__ \ "utr").read[String] or (__ \ "identifier").read[String]) and
       (__ \ "sessionId").read[String] and
@@ -117,13 +117,13 @@ object UserAnswers {
       (__ \ "deedOfVariation").readNullable[DeedOfVariation] and
       (__ \ "isDateOfDeathRecorded").read[Boolean] and
       (__ \ "data").read[JsObject] and
-      (__ \ "updatedAt").read(MongoDateTimeFormats.localDateTimeRead) and
+      (__ \ "updatedAt").read(using MongoDateTimeFormats.localDateTimeRead) and
       (__ \ "isTaxable").readWithDefault[Boolean](true) and
       (__ \ "isUnderlyingData5mld").readWithDefault[Boolean](false) and
       (__ \ "migratingFromNonTaxableToTaxable").readWithDefault[Boolean](false)
-  )(UserAnswers.apply _)
+  )(UserAnswers.apply)
 
-  implicit lazy val writes: Writes[UserAnswers] = (
+  given writes: Writes[UserAnswers] = (
     (__ \ "internalId").write[String] and
       (__ \ "identifier").write[String] and
       (__ \ "sessionId").write[String] and
@@ -133,10 +133,26 @@ object UserAnswers {
       (__ \ "deedOfVariation").writeNullable[DeedOfVariation] and
       (__ \ "isDateOfDeathRecorded").write[Boolean] and
       (__ \ "data").write[JsObject] and
-      (__ \ "updatedAt").write(MongoDateTimeFormats.localDateTimeWrite) and
+      (__ \ "updatedAt").write(using MongoDateTimeFormats.localDateTimeWrite) and
       (__ \ "isTaxable").write[Boolean] and
       (__ \ "isUnderlyingData5mld").write[Boolean] and
       (__ \ "migratingFromNonTaxableToTaxable").write[Boolean]
-  )(unlift(UserAnswers.unapply))
+  )(userAnswers =>
+    (
+      userAnswers.internalId,
+      userAnswers.identifier,
+      userAnswers.sessionId,
+      userAnswers.newId,
+      userAnswers.whenTrustSetup,
+      userAnswers.trustType,
+      userAnswers.deedOfVariation,
+      userAnswers.isDateOfDeathRecorded,
+      userAnswers.data,
+      userAnswers.updatedAt,
+      userAnswers.isTaxable,
+      userAnswers.isUnderlyingData5mld,
+      userAnswers.migratingFromNonTaxableToTaxable
+    )
+  )
 
 }

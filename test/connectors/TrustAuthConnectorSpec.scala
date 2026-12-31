@@ -17,7 +17,7 @@
 package connectors
 
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import models.{TrustAuthAgentAllowed, TrustAuthAllowed, TrustAuthDenied, TrustAuthInternalServerError}
 import org.scalatest.freespec.AsyncFreeSpec
 import org.scalatest.matchers.must.Matchers
@@ -31,7 +31,7 @@ import utils.WireMockHelper
 
 class TrustAuthConnectorSpec extends AsyncFreeSpec with Matchers with WireMockHelper with DefaultAwaitTimeout {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   private val authorisedUrl: String                 = s"/trusts-auth/agent-authorised"
   private def authorisedUrlFor(utr: String): String = s"/trusts-auth/authorised/$utr"
@@ -54,7 +54,7 @@ class TrustAuthConnectorSpec extends AsyncFreeSpec with Matchers with WireMockHe
       Seq(
         "microservice.services.trusts-auth.port" -> server.port(),
         "auditing.enabled"                       -> false
-      ): _*
+      )*
     )
     .build()
 

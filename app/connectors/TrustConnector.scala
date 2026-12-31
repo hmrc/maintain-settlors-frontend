@@ -20,6 +20,7 @@ import config.FrontendAppConfig
 import models.settlors.{BusinessSettlor, DeceasedSettlor, IndividualSettlor, Settlors}
 import models.{RemoveSettlor, TaxableMigrationFlag, TrustDetails}
 import play.api.libs.json.Json
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
 import uk.gov.hmrc.http.HttpReads.Implicits.{readFromJson, readRaw}
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
@@ -32,12 +33,12 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
   private val trustsUrl: String   = s"${config.trustsUrl}/trusts"
   private val settlorsUrl: String = s"$trustsUrl/settlors"
 
-  def getTrustDetails(identifier: String)(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[TrustDetails] = {
+  def getTrustDetails(identifier: String)(using hc: HeaderCarrier, ex: ExecutionContext): Future[TrustDetails] = {
     val url: String = s"$trustsUrl/trust-details/$identifier/transformed"
     http.get(url"$url").execute[TrustDetails]
   }
 
-  def getSettlors(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] = {
+  def getSettlors(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Settlors] = {
     val url: String = s"$settlorsUrl/$identifier/transformed"
     http.get(url"$url").execute[Settlors]
 
@@ -45,13 +46,13 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   def getIsDeceasedSettlorDateOfDeathRecorded(
     identifier: String
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] = {
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] = {
     val url: String = s"$settlorsUrl/$identifier/transformed/deceased-settlor-death-recorded"
     http.get(url"$url").execute[Boolean]
 
   }
 
-  def addIndividualSettlor(identifier: String, settlor: IndividualSettlor)(implicit
+  def addIndividualSettlor(identifier: String, settlor: IndividualSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -60,7 +61,7 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def amendIndividualSettlor(identifier: String, index: Int, individual: IndividualSettlor)(implicit
+  def amendIndividualSettlor(identifier: String, index: Int, individual: IndividualSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -69,7 +70,7 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def addBusinessSettlor(identifier: String, settlor: BusinessSettlor)(implicit
+  def addBusinessSettlor(identifier: String, settlor: BusinessSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -78,7 +79,7 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def amendBusinessSettlor(identifier: String, index: Int, business: BusinessSettlor)(implicit
+  def amendBusinessSettlor(identifier: String, index: Int, business: BusinessSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -87,7 +88,7 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def amendDeceasedSettlor(identifier: String, deceasedSettlor: DeceasedSettlor)(implicit
+  def amendDeceasedSettlor(identifier: String, deceasedSettlor: DeceasedSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -96,7 +97,7 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def removeSettlor(identifier: String, settlor: RemoveSettlor)(implicit
+  def removeSettlor(identifier: String, settlor: RemoveSettlor)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
@@ -105,14 +106,14 @@ class TrustConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   }
 
-  def isTrust5mld(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] = {
+  def isTrust5mld(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] = {
     val url: String = s"$trustsUrl/$identifier/is-trust-5mld"
     http.get(url"$url").execute[Boolean]
   }
 
   def getTrustMigrationFlag(
     identifier: String
-  )(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[TaxableMigrationFlag] = {
+  )(using hc: HeaderCarrier, ex: ExecutionContext): Future[TaxableMigrationFlag] = {
     val url = s"$trustsUrl/$identifier/taxable-migration/migrating-to-taxable"
     http.get(url"$url").execute[TaxableMigrationFlag]
   }

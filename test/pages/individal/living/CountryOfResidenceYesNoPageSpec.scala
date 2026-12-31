@@ -18,7 +18,7 @@ package pages.individal.living
 
 import models.UkAddress
 import pages.behaviours.PageBehaviours
-import pages.individual.living._
+import pages.individual.living.*
 
 class CountryOfResidenceYesNoPageSpec extends PageBehaviours {
 

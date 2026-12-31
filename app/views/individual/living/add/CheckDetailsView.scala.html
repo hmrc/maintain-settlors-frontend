@@ -15,7 +15,7 @@
  *@
 
 @import viewmodels.AnswerSection
-@import controllers.individual.living.add.routes._
+@import controllers.individual.living.add.routes.*
 @import utils.SectionFormatter.formatSections
 @import viewmodels.AnswerSection
 @import views.html.components.{Heading, SubmitButton}
@@ -28,7 +28,7 @@
     submitButton: SubmitButton
 )
 
-@(answerSection: AnswerSection)(implicit request: RequestHeader, messages: Messages)
+@(answerSection: AnswerSection)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("livingSettlor.checkDetails.title"),

@@ -19,7 +19,7 @@ package controllers.actions
 import base.SpecBase
 import models.UtrSession
 import models.requests.{IdentifierRequest, OptionalDataRequest, OrganisationUser}
-import org.mockito.Mockito._
+import org.mockito.Mockito.*
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.mockito.MockitoSugar
 import repositories.PlaybackRepository
@@ -32,11 +32,11 @@ import scala.concurrent.Future
 class DataRetrievalActionSpec extends SpecBase with MockitoSugar with ScalaFutures {
 
   class Harness(playbackRepository: PlaybackRepository)
-      extends DataRetrievalActionImpl(mockSessionRepository, playbackRepository) {
+      extends DataRetrievalActionImpl(mockSessionRepository, playbackRepository, app.actorSystem.dispatcher) {
     def callTransform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] = transform(request)
   }
 
-  implicit val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   "Data Retrieval Action" when {
 
@@ -67,7 +67,7 @@ class DataRetrievalActionSpec extends SpecBase with MockitoSugar with ScalaFutur
         val playbackRepository = mock[PlaybackRepository]
 
         when(mockSessionRepository.get("id")).thenReturn(Future.successful(Some(UtrSession("id", "utr"))))
-        when(playbackRepository.get("id", "utr", Session.id(hc))) thenReturn Future(None)
+        when(playbackRepository.get("id", "utr", Session.id(hc))).thenReturn(Future(None))
 
         val action = new Harness(playbackRepository)
 
@@ -87,7 +87,7 @@ class DataRetrievalActionSpec extends SpecBase with MockitoSugar with ScalaFutur
         val playbackRepository = mock[PlaybackRepository]
 
         when(mockSessionRepository.get("id")).thenReturn(Future.successful(Some(UtrSession("id", "utr"))))
-        when(playbackRepository.get("id", "utr", Session.id(hc))) thenReturn Future(Some(emptyUserAnswers))
+        when(playbackRepository.get("id", "utr", Session.id(hc))).thenReturn(Future(Some(emptyUserAnswers)))
 
         val action = new Harness(playbackRepository)
 

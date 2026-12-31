@@ -15,7 +15,7 @@
  *@
 
 @import viewmodels.AnswerSection
-@import controllers.business.amend.routes._
+@import controllers.business.amend.routes.*
 @import utils.SectionFormatter.formatSections
 @import viewmodels.AnswerSection
 @import views.html.components.{Heading, SubmitButton}
@@ -28,7 +28,7 @@
     submitButton: SubmitButton
 )
 
-@(answerSection: AnswerSection, index: Int)(implicit request: RequestHeader, messages: Messages)
+@(answerSection: AnswerSection, index: Int)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("businessSettlor.checkDetails.title"),

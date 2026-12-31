@@ -17,7 +17,7 @@
 package controllers.individual.deceased
 
 import config.annotations.DeceasedSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.deceased.NameRequiredAction
 import forms.YesNoFormProvider
 import navigation.Navigator
@@ -40,7 +40,7 @@ class DateOfDeathYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: DateOfDeathYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("deceasedSettlor.dateOfDeathYesNo")

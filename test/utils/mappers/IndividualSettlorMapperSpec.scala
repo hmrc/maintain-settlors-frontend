@@ -21,7 +21,7 @@ import models.Constant.GB
 import models.{
   CombinedPassportOrIdCard, IdCard, Name, NationalInsuranceNumber, NonUkAddress, Passport, UkAddress, YesNoDontKnow
 }
-import pages.individual.living._
+import pages.individual.living.*
 
 import java.time.LocalDate
 

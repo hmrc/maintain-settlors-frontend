@@ -18,15 +18,13 @@ package utils.print
 
 import com.google.inject.Inject
 import models.{CheckMode, Mode, NormalMode, UserAnswers}
-import pages.business._
+import pages.business.*
 import play.api.i18n.Messages
 import viewmodels.{AnswerRow, AnswerSection}
 
 class BusinessSettlorPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def apply(userAnswers: UserAnswers, adding: Boolean, settlorName: String)(implicit
-    messages: Messages
-  ): AnswerSection = {
+  def apply(userAnswers: UserAnswers, adding: Boolean, settlorName: String)(using messages: Messages): AnswerSection = {
 
     val bound = answerRowConverter.bind(userAnswers, settlorName)
 

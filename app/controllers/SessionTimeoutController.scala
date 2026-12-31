@@ -17,8 +17,8 @@
 package controllers
 
 import config.FrontendAppConfig
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import play.api.Logger
+import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.Session
 

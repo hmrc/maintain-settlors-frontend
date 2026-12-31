@@ -18,7 +18,7 @@ package pages.individal.living
 
 import models.{IdCard, Passport}
 import pages.behaviours.PageBehaviours
-import pages.individual.living._
+import pages.individual.living.*
 
 import java.time.LocalDate
 

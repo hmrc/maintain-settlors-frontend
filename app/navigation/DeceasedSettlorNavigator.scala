@@ -16,10 +16,10 @@
 
 package navigation
 
-import controllers.individual.deceased.{routes => rts}
+import controllers.individual.deceased.routes as rts
 import models.BpMatchStatus.FullyMatched
 import models.{Mode, UserAnswers}
-import pages.individual.deceased._
+import pages.individual.deceased.*
 import pages.{AdditionalSettlorsYesNoPage, Page}
 import play.api.mvc.Call
 

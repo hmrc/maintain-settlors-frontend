@@ -42,7 +42,7 @@ class RemoveIndividualSettlorController @Inject() (
   view: RemoveIndividualSettlorView,
   val errorHandler: ErrorHandler,
   val outOfBoundsView: OutOfBoundsPageNotFoundView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging with IndexAndGenericExceptionRecovery {
 
   private val messagesPrefix: String = "removeIndividualSettlorYesNo"
@@ -65,7 +65,7 @@ class RemoveIndividualSettlorController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           trustService.getIndividualSettlor(request.userAnswers.identifier, index).map { settlor =>
             BadRequest(view(formWithErrors, index, settlor.name.displayName))
           },

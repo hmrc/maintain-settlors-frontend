@@ -17,7 +17,7 @@
 package controllers.individual.living
 
 import config.annotations.LivingSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import forms.YesNoFormProvider
 import models.Mode
@@ -42,7 +42,7 @@ class PassportDetailsYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: PassportDetailsYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("livingSettlor.passportDetailsYesNo")

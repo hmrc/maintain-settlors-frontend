@@ -16,12 +16,12 @@
 
 package navigation
 
-import controllers.individual.living.add.{routes => addRts}
-import controllers.individual.living.amend.{routes => amendRts}
-import controllers.individual.living.{routes => rts}
+import controllers.individual.living.add.routes as addRts
+import controllers.individual.living.amend.routes as amendRts
+import controllers.individual.living.routes as rts
 import models.{Mode, NormalMode, UserAnswers}
 import pages.Page
-import pages.individual.living._
+import pages.individual.living.*
 import play.api.mvc.Call
 
 import javax.inject.Inject

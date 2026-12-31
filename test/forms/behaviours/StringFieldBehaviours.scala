@@ -19,14 +19,14 @@ package forms.behaviours
 import forms.{NationalInsuranceNumberFormProvider, UtrFormProvider, Validation}
 import models.Constant.MAX
 import org.scalacheck.Gen
-import org.scalatest.matchers.should.Matchers.convertToAnyShouldWrapper
+import org.scalatest.matchers.should.Matchers.should
 import play.api.data.{Form, FormError}
 import uk.gov.hmrc.domain.Nino
 import wolfendale.scalacheck.regexp.RegexpGen
 
 trait StringFieldBehaviours extends FieldBehaviours with OptionalFieldBehaviours {
 
-  def fieldWithMaxLength(form: Form[_], fieldName: String, maxLength: Int, lengthError: FormError): Unit =
+  def fieldWithMaxLength(form: Form[?], fieldName: String, maxLength: Int, lengthError: FormError): Unit =
 
     s"not bind strings longer than $maxLength characters" in
       forAll(stringsLongerThan(maxLength) -> "longString") { string =>
@@ -35,7 +35,7 @@ trait StringFieldBehaviours extends FieldBehaviours with OptionalFieldBehaviours
       }
 
   def checkForMaxLengthAndInvalid(
-    form: Form[_],
+    form: Form[?],
     fieldName: String,
     maxLength: Int,
     lengthError: FormError,
@@ -52,7 +52,7 @@ trait StringFieldBehaviours extends FieldBehaviours with OptionalFieldBehaviours
         }
       }
 
-  def fieldWithMinLength(form: Form[_], fieldName: String, minLength: Int, lengthError: FormError): Unit =
+  def fieldWithMinLength(form: Form[?], fieldName: String, minLength: Int, lengthError: FormError): Unit =
 
     s"not bind strings shorter than $minLength characters" in {
 
@@ -64,7 +64,7 @@ trait StringFieldBehaviours extends FieldBehaviours with OptionalFieldBehaviours
       }
     }
 
-  def nonEmptyField(form: Form[_], fieldName: String, requiredError: FormError): Unit =
+  def nonEmptyField(form: Form[?], fieldName: String, requiredError: FormError): Unit =
 
     "not bind spaces" in {
 
@@ -73,7 +73,7 @@ trait StringFieldBehaviours extends FieldBehaviours with OptionalFieldBehaviours
     }
 
   def fieldWithRegexpWithGenerator(
-    form: Form[_],
+    form: Form[?],
     fieldName: String,
     regexp: String,
     generator: Gen[String],

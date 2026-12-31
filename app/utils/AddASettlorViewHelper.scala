@@ -17,21 +17,28 @@
 package utils
 
 import models.TypeOfTrust
-import models.settlors._
+import models.settlors.*
 import play.api.i18n.Messages
 import viewmodels.addAnother.{AddRow, AddToRows}
 
 class AddASettlorViewHelper {
 
-  def rows(settlors: Settlors, migratingFromNonTaxableToTaxable: Boolean, trustType: Option[TypeOfTrust] = None)(
-    implicit messages: Messages
+  def rows(settlors: Settlors, migratingFromNonTaxableToTaxable: Boolean, trustType: Option[TypeOfTrust] = None)(using
+    messages: Messages
   ): AddToRows = {
 
-    implicit class SettlorRows[T <: Settlor](settlors: List[T]) {
-      def zipThenGroupThenMap(row: (T, Int) => AddRow, isComplete: Boolean): List[AddRow] = settlors.zipWithIndex
-        .groupBy(_._1.hasRequiredData(migratingFromNonTaxableToTaxable, trustType))
-        .getOrElse(isComplete, Nil)
-        .map(x => row(x._1, x._2))
+    extension [T <: Settlor](settlors: List[T]) {
+
+      def zipThenGroupThenMap(
+        row: (T, Int) => AddRow,
+        isComplete: Boolean
+      ): List[AddRow] =
+        settlors.zipWithIndex
+          .groupBy(_._1.hasRequiredData(migratingFromNonTaxableToTaxable, trustType))
+          .getOrElse(isComplete, Nil)
+          .map { case (settlor, index) =>
+            row(settlor, index)
+          }
     }
 
     def deceasedSettlorRow(settlor: DeceasedSettlor): AddRow =

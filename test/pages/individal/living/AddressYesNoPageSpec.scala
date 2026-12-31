@@ -17,11 +17,11 @@
 package pages.individal.living
 
 import generators.Generators
-import models._
+import models.*
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.behaviours.PageBehaviours
-import pages.individual.living._
+import pages.individual.living.*
 
 import java.time.LocalDate
 

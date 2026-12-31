@@ -44,7 +44,7 @@ class CountryOfResidenceController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: CountryOfResidenceView,
   val countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[String] = formProvider.withPrefix("businessSettlor.countryOfResidence")
@@ -64,7 +64,7 @@ class CountryOfResidenceController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(BadRequest(view(formWithErrors, mode, countryOptions.options(), request.settlorName))),
           value =>
             for {

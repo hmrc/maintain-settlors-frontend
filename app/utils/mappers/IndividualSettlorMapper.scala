@@ -16,11 +16,11 @@
 
 package utils.mappers
 
-import models._
+import models.*
 import models.settlors.IndividualSettlor
 import pages.QuestionPage
-import pages.individual.living._
-import play.api.libs.functional.syntax._
+import pages.individual.living.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate
@@ -37,7 +37,7 @@ class IndividualSettlorMapper extends SettlorMapper[IndividualSettlor] {
       readMentalCapacity and
       StartDatePage.path.read[LocalDate] and
       Reads(_ => JsSuccess(true))
-  )(IndividualSettlor.apply _)
+  )(IndividualSettlor.apply)
 
   private def readIdentification: Reads[Option[IndividualIdentification]] =
     NationalInsuranceNumberYesNoPage.path.readNullable[Boolean].flatMap[Option[IndividualIdentification]] {

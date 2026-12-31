@@ -27,7 +27,7 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpResponse
 import views.html.business.remove.RemoveBusinessSettlorView
 
@@ -67,7 +67,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
 
       val index = 1
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(Nil, settlors, None)))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -82,7 +82,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
 
       status(result) mustEqual OK
 
-      contentAsString(result) mustEqual view(form, index, name)(request, messages).toString
+      contentAsString(result) mustEqual view(form, index, name)(using request, messages).toString
 
       application.stop()
     }
@@ -91,7 +91,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
 
       val index = 0
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(Future.successful(Settlors(Nil, settlors, None)))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -143,10 +143,10 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
           .overrides(bind[TrustConnector].toInstance(mockConnector))
           .build()
 
-        when(mockConnector.getSettlors(any())(any(), any()))
+        when(mockConnector.getSettlors(any())(using any(), any()))
           .thenReturn(Future.successful(Settlors(Nil, settlors, None)))
 
-        when(mockConnector.removeSettlor(any(), any())(any(), any()))
+        when(mockConnector.removeSettlor(any(), any())(using any(), any()))
           .thenReturn(Future.successful(HttpResponse(200, "")))
 
         val request =
@@ -184,7 +184,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, index, name)(request, messages).toString
+        view(boundForm, index, name)(using request, messages).toString
 
       application.stop()
     }
@@ -229,7 +229,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
 
       val index = 1
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(Future.failed(new IndexOutOfBoundsException("")))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -249,7 +249,7 @@ class RemoveBusinessSettlorControllerSpec extends SpecBase with ScalaCheckProper
 
       val index = 1
 
-      when(mockConnector.getSettlors(any())(any(), any()))
+      when(mockConnector.getSettlors(any())(using any(), any()))
         .thenReturn(Future.failed(new RuntimeException("")))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))

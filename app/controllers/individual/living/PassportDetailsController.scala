@@ -17,7 +17,7 @@
 package controllers.individual.living
 
 import config.annotations.LivingSettlor
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.individual.living.NameRequiredAction
 import forms.PassportDetailsFormProvider
 import models.{Mode, Passport}
@@ -44,7 +44,7 @@ class PassportDetailsController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: PassportDetailsView,
   val countryOptions: CountryOptions
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Passport] = formProvider.withPrefix("livingSettlor")

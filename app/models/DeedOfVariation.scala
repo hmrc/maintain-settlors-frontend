@@ -33,7 +33,7 @@ object DeedOfVariation extends Enumerable.Implicits {
     AdditionToWillTrust
   )
 
-  implicit val enumerable: Enumerable[DeedOfVariation] =
-    Enumerable(values.toSeq.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[DeedOfVariation] =
+    Enumerable(values.toSeq.map(v => v.toString -> v)*)
 
 }
